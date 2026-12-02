@@ -110,7 +110,7 @@ h1 .m{color:var(--pear);display:block}
 .lg .nm i{width:14px;height:14px;border-radius:4px;flex:none}
 .lg .pc,.lg .sal{font-weight:500;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
 
-/* 4. pay of the most common positions: flip cards, the first one turns once by itself */
+/* 4. pay of the most common positions: flip cards; the first one turns over by itself once and stays turned */
 .starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .fc{perspective:900px;height:180px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;display:block;width:100%}
 .fc:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:20px}
@@ -273,6 +273,10 @@ h1 .m{color:var(--pear);display:block}
 <script>
 /* the career consultation page; until it is set, the button stays on this page */
 var CONSULT_URL='';
+/* sections that can be switched on and off for every month: true = shown on the page.
+   Adding ?preview to the address shows them all, for checking before switching one on. */
+var SHOW={industries:false, requirements:false};
+if(/[?&]preview\b/.test(location.search))SHOW={industries:true, requirements:true};
 /* consultation text: [0] no experience or nothing chosen, [1] some work experience */
 var CONSULT_TXT=['<b>არ იცი, საიდან დაიწყო?</b> გაიარე კარიერული კონსულტაცია და ერთად დავგეგმოთ.','<b>განიხილავ სამსახურის შეცვლას?</b> თუ კარიერული დახმარება გჭირდება, მოგვმართე.'];
 var ICONS={"shopping-bag": "<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\" /> <path d=\"M3 6h18\" /> <path d=\"M16 10a4 4 0 0 1-8 0\" />", "receipt": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /> <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" /> <path d=\"M12 17.5v-11\" />", "utensils": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" /> <path d=\"M7 2v20\" /> <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\" />", "chef-hat": "<path d=\"M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z\" /> <path d=\"M6 17h12\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "truck": "<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" /> <path d=\"M15 18H9\" /> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" /> <circle cx=\"17\" cy=\"18\" r=\"2\" /> <circle cx=\"7\" cy=\"18\" r=\"2\" />", "package": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /> <path d=\"M12 22V12\" /> <path d=\"m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7\" /> <path d=\"m7.5 4.27 9 5.15\" />", "headset": "<path d=\"M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z\" /> <path d=\"M21 16v2a4 4 0 0 1-4 4h-5\" />", "rotate-cw": "<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" />", "coffee": "<path d=\"M10 2v2\" /> <path d=\"M14 2v2\" /> <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" /> <path d=\"M6 2v2\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "briefcase-business": "<path d=\"M12 12h.01\" /> <path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\" /> <path d=\"M22 13a18.15 18.15 0 0 1-20 0\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "trending-up": "<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /> <polyline points=\"16 7 22 7 22 13\" />", "list-checks": "<path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /> <path d=\"M13 6h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 18h8\" />", "gift": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\" /> <path d=\"M12 8v13\" /> <path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\" /> <path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\" />", "flag": "<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" /> <line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" />", "languages": "<path d=\"m5 8 6 6\" /> <path d=\"m4 14 6-6 2-3\" /> <path d=\"M2 5h12\" /> <path d=\"M7 2h1\" /> <path d=\"m22 22-5-10-5 10\" /> <path d=\"M14 18h6\" />", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "laptop": "<path d=\"M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16\" />", "sprout": "<path d=\"M7 20h10\" /> <path d=\"M10 20c5.5-2.5.8-6.4 3-10\" /> <path d=\"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z\" /> <path d=\"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z\" />", "heart-pulse": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\" />", "coins": "<circle cx=\"8\" cy=\"8\" r=\"6\" /> <path d=\"M18.09 10.37A6 6 0 1 1 10.34 18\" /> <path d=\"M7 6h1v4\" /> <path d=\"m16.71 13.88.7.71-2.82 2.82\" />", "book-open": "<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />", "tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" /> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "dumbbell": "<path d=\"M14.4 14.4 9.6 9.6\" /> <path d=\"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z\" /> <path d=\"m21.5 21.5-1.4-1.4\" /> <path d=\"M3.9 3.9 2.5 2.5\" /> <path d=\"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z\" />", "bus": "<path d=\"M8 6v6\" /> <path d=\"M15 6v6\" /> <path d=\"M2 12h19.6\" /> <path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\" /> <circle cx=\"7\" cy=\"18\" r=\"2\" /> <path d=\"M9 18h5\" /> <circle cx=\"16\" cy=\"18\" r=\"2\" />", "building-2": "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\" /> <path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\" /> <path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\" /> <path d=\"M10 6h4\" /> <path d=\"M10 10h4\" /> <path d=\"M10 14h4\" /> <path d=\"M10 18h4\" />", "sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "message-circle-heart": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" /> <path d=\"M15.8 9.2a2.5 2.5 0 0 0-3.5 0l-.3.4-.35-.3a2.42 2.42 0 1 0-3.2 3.6l3.6 3.5 3.6-3.5c1.2-1.2 1.1-2.7.2-3.7\" />", "banknote": "<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"M6 12h.01M18 12h.01\" />", "landmark": "<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" /> <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" /> <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" /> <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" /> <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" /> <polygon points=\"12 2 20 7 4 7\" />", "concierge-bell": "<path d=\"M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z\" /> <path d=\"M20 16a8 8 0 1 0-16 0\" /> <path d=\"M12 4v4\" /> <path d=\"M10 4h4\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />"};
@@ -488,22 +492,22 @@ function render(d){
   var mk=d.label.split(' ')[0], y=d.month.slice(0,4), last=new Date(+y,+d.month.slice(5,7),0).getDate();
   var stops=[
     ['p-blue','briefcase-business','<h2>მიმართულებები და პოზიციები</h2><span class="base">'+fmt(d.known.fields)+' ვაკანსიიდან, სადაც მიმართულება წერია</span>'+dirs],
-    ['p-pear','building-2','<h2>ყველაზე მოთხოვნადი ინდუსტრიები და პოზიციები</h2><span class="base">ყველა ვაკანსიიდან. უჯრაში ვაკანსიების რაოდენობაა.</span>'+inds],
+    SHOW.industries&&['p-pear','building-2','<h2>ყველაზე მოთხოვნადი ინდუსტრიები და პოზიციები</h2><span class="base">ყველა ვაკანსიიდან. უჯრაში ვაკანსიების რაოდენობაა.</span>'+inds],
     ['p-lav','trending-up','<h2>განცხადებების '+begPct+'% ეძებს დამწყებს ან სტაჟიორს</h2><span class="base">'+fmt(d.known.levels)+' ვაკანსიიდან, სადაც დონე წერია</span>'+levels],
     ['p-blue','coins','<h2>ყველაზე ხშირი პოზიციების საშუალო ანაზღაურება</h2><span class="base">ყველა ვაკანსიიდან</span>'+starts],
-    ['p-white','list-checks','<h2>რას ითხოვენ: აირჩიე მიმართულება და შეამოწმე უნარები</h2><span class="base">ენები, პროგრამები, განათლება და გამოცდილება</span>'+req],
+    SHOW.requirements&&['p-white','list-checks','<h2>რას ითხოვენ: აირჩიე მიმართულება და შეამოწმე უნარები</h2><span class="base">ენები, პროგრამები, განათლება და გამოცდილება</span>'+req],
     ['p-pear','gift','<h2>ბენეფიტები</h2><span class="base">'+fmt(d.n)+' ვაკანსიიდან</span>'+rings],
     ['p-navy','flag','<div class="src"><h2>წყაროები</h2><span class="base" style="display:block;margin:4px 0 14px"></span><ul>'
       +'<li><b>წყაროები:</b> '+esc(d.sources.map(function(x){return SITE[x]||x}).join(', '))+'.</li>'
       +'<li><b>პერიოდი:</b> 1–'+last+' '+esc(mk)+' '+y+'.</li>'
       +'<li><b>ინდუსტრია:</b> კომპანიის მიხედვით; სადაც კომპანია უცნობია, ვაკანსიის მიმართულების მიხედვით. დანარჩენი „სხვა ინდუსტრიებშია“.</li>'
       +'<li><b>საშუალო ხელფასი:</b> ნაჩვენებია მხოლოდ მაშინ, როცა ხელფასს 15 ან მეტი ვაკანსია უთითებს.</li></ul></div>']
-  ];
+  ].filter(Boolean);
   html+='<section class="road"><div class="rsvg"></div>'+stops.map(function(st,i){
     return '<div class="stop '+(i%2?'r':'l')+'"><span class="pin '+st[0]+'">'+icon(st[1])+'</span><div class="panel">'+st[2]+'</div></div>';
   }).join('')+'</section>';
   document.getElementById('app').innerHTML=html;
-  document.getElementById('chkbox').innerHTML=emptyHTML();
+  var cb=document.getElementById('chkbox'); if(cb)cb.innerHTML=emptyHTML();
   drawRoad();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawRoad);
   [].forEach.call(document.querySelectorAll('.hero .big'),countUp);
@@ -515,9 +519,9 @@ function render(d){
     if(e.isIntersecting){
       if(t.classList.contains('in'))return;
       t.classList.add('in');
-      if(f&&!f.classList.contains('on'))setTimeout(function(){f.classList.remove('peek');void f.offsetWidth;f.classList.add('peek')},700);
+      if(f&&!f.dataset.shown){f.dataset.shown=1;setTimeout(function(){f.classList.add('on');f.setAttribute('aria-pressed','true')},700);}
     }else if(t.classList.contains('in')&&!t.querySelector('.meter')){
-      t.classList.remove('in'); if(f)f.classList.remove('peek');
+      t.classList.remove('in');
     }
   })},{threshold:[0,.18]});
   all.forEach(function(e){io.observe(e)});
@@ -553,4 +557,5 @@ addEventListener('hashchange',function(){var h=location.hash.slice(1);if(/^\d{4}
   addEventListener('load',send);addEventListener('resize',send);setInterval(send,1500);
 })();
 </script>
+
 </body></html>
