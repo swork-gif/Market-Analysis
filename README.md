@@ -13,3 +13,9 @@ WordPress-ში ჩასასმელი კოდი: `embed/wordpress.html
 
 - რეპორტი: https://swork-gif.github.io/Market-Analysis/shenigza/
 - WordPress-ში ჩასასმელი კოდი: `embed/shenigza-wordpress.html`
+
+## ვაკანსიების მიმოხილვა (თვის ანალიზი, სამუშაოს მაძიებლისთვის)
+
+- რეპორტი: https://swork-gif.github.io/Market-Analysis/puls/ (ყველა თვე, თვის გადამრთველით)
+- კონკრეტული თვე: `…/puls/#2026-11`, `…/puls/#2026-10` (ამ დროს გადამრთველი დამალულია)
+- WordPress-ში ჩასასმელი კოდი: `embed/puls-wordpress.html`

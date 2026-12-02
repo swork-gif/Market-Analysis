@@ -1,0 +1,556 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>ვაკანსიების მიმოხილვა</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700;900&family=Unbounded:wght@600;700;800&display=swap">
+<style>
+/* Layout: four solid stat tiles, then panels of equal width stacked in the middle; one blue road runs down
+   the outer edges and wraps around them. All numbers come from data/<month>.json, built from the
+   „Monthly analysis“ sheet. Light only. */
+:root{
+  --blue:#3340FF; --regal:#04446B; --pear:#BBE13C; --lav:#9DA7FF; --ink:#14202B;
+  --bg:#F3F6F8; --card:#FFFFFF; --muted:#4F6A80; --track:#E4E9EE;
+  --blue-t:#E6E8FF; --pear-t:#F1F8D8; --lav-t:#EDEFFF;
+  --num:"Unbounded","Noto Sans Georgian",system-ui,sans-serif;
+  --txt:"Noto Sans Georgian",system-ui,sans-serif;
+  --lane:78px; --gap:84px;
+  color-scheme:light;
+}
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--regal);font-family:var(--txt);line-height:1.45;margin:0;padding-block:0 48px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-top:40px}
+h1{font-weight:900;font-size:clamp(28px,4.6vw,48px);line-height:1.08;margin:0;color:var(--regal);text-wrap:balance}
+h1 .m{color:var(--pear);display:block}
+/* month switch: a dropdown with every month in the data */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 20px}
+.msel{position:relative;display:inline-flex}
+.msel[hidden]{display:none}
+.msel select{appearance:none;-webkit-appearance:none;font:700 16px var(--txt);color:#fff;background:var(--blue);border:0;border-radius:999px;padding:11px 46px 11px 20px;cursor:pointer;min-width:190px}
+.msel select:focus-visible{outline:3px solid var(--pear);outline-offset:2px}
+.msel svg{position:absolute;right:18px;top:50%;width:16px;height:16px;margin-top:-8px;pointer-events:none;stroke:#fff}
+.msel option{color:var(--regal);background:#fff}
+.banner{justify-self:start;display:flex;align-items:center;gap:10px;background:var(--lav-t);color:var(--regal);border-radius:999px;padding:8px 16px;font-weight:700;font-size:12px;letter-spacing:.04em}
+.banner::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
+
+.hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cap{border-radius:26px;padding:26px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.c-blue{background:var(--blue);color:#fff}
+.c-green{background:var(--pear);color:var(--regal)}
+.c-navy{background:var(--regal);color:var(--pear)}
+.c-lav{background:var(--lav);color:var(--regal)}
+.big{font-family:var(--num);font-weight:800;font-size:clamp(34px,3.6vw,46px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.lbl{font-weight:900;font-size:15px;line-height:1.25;text-wrap:balance}
+.sub{font-size:13px;line-height:1.4}
+.base{font-style:italic;font-size:12px;opacity:.85}
+.cap .base{margin-top:-2px}
+.sites{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.sites span{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.18)}
+.cityline{margin:2px 0 0;font-size:13px;line-height:1.6;font-weight:700}
+.nw{white-space:nowrap}
+
+/* the road: panels share one width in the middle, the road runs along both edges */
+.road{position:relative;padding-top:40px;margin-top:4px}
+.rsvg{position:absolute;inset:0;pointer-events:none;z-index:0}
+.rsvg svg{display:block;overflow:visible}
+.stop{position:relative;z-index:1;margin-bottom:var(--gap)}
+.stop:last-child{margin-bottom:24px}
+.stop .panel{margin:0 var(--lane)}
+.pin{position:absolute;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:4px solid var(--bg);z-index:3;box-shadow:0 6px 16px rgba(51,64,255,.22)}
+.pin svg{width:24px;height:24px}
+.p-blue{background:var(--blue);color:#fff}.p-pear{background:var(--pear);color:var(--ink)}.p-lav{background:var(--lav);color:var(--regal)}.p-white{background:#fff;color:var(--blue)}.p-navy{background:var(--regal);color:var(--lav)}
+.panel{position:relative;background:var(--card);border-radius:24px;padding:28px 30px 30px;min-width:0;box-shadow:0 1px 0 rgba(4,68,107,.06)}
+.panel::before{content:"";position:absolute;top:40px;width:22px;height:22px;background:var(--card);transform:rotate(45deg);border-radius:4px}
+.stop.l .panel::before{left:-10px}
+.stop.r .panel::before{right:-10px}
+.panel h2{font-size:clamp(20px,2.4vw,26px);font-weight:900;margin:0;line-height:1.2;color:var(--regal);text-wrap:balance}
+.panel > .base{color:var(--muted);opacity:1;margin:4px 0 20px;display:block}
+.colh{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--track);padding-bottom:8px;margin-bottom:14px}
+.grow{transform-origin:left center;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.stop.in .grow{transform:scaleX(1)}
+
+/* 1. directions with their top 3 positions */
+.dirs{display:grid;gap:16px}
+.dir{display:grid;gap:6px}
+.dir .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dir .nm{font-weight:900;font-size:15px}
+.dir .tot{font-family:var(--num);font-weight:700;font-size:14px;color:var(--blue);font-variant-numeric:tabular-nums}
+.sbar{height:24px;display:flex;gap:2px;overflow:hidden;border-radius:99px}
+.sbar i{display:flex;align-items:center;justify-content:center;height:100%;min-width:0;overflow:hidden;font-style:normal;font-family:var(--num);font-weight:700;font-size:11.5px;color:#fff;white-space:nowrap}
+.sbar i b{font-weight:700}.sbar i.nt b{visibility:hidden}
+.k1{background:var(--blue)}.k2{background:var(--pear)}.k3{background:var(--regal)}.k4{background:var(--lav)}
+.tops{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted)}
+.tops span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.tops .t1::before{background:var(--blue)}.tops .t2::before{background:var(--pear)}.tops .t3::before{background:var(--regal)}.tops .t4::before{background:var(--lav)}
+
+/* 2. directions × industries */
+.heat{display:grid;grid-template-columns:minmax(120px,1.4fr) repeat(var(--nc),minmax(0,1fr));gap:6px;align-items:stretch}
+.heat .hc{font-size:12px;font-weight:700;text-align:center;line-height:1.2;align-self:end;padding:0 2px 4px;overflow-wrap:anywhere}
+.heat .hr{font-size:13.5px;font-weight:700;display:flex;align-items:center;line-height:1.2}
+.heat .rest{color:var(--muted)}
+.heat .sh{display:none}
+.heat .cell{border-radius:10px;min-height:44px;display:grid;place-items:center;font-family:var(--num);font-weight:700;font-size:14px;color:var(--regal);background:var(--bg);opacity:0;transform:scale(.85);transition:opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1);transition-delay:var(--d)}
+.stop.in .heat .cell{opacity:1;transform:none}
+.heat .cell.hot{color:#fff}
+.heat .cell.rest{background:#fff;border:1.5px dashed var(--track);color:var(--muted);font-weight:600}
+/* 3. experience: 100 still squares and a centred table */
+/* squares on the left, table on the right; the table stretches to the squares' height so both sides line up */
+.hund{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px 56px;align-items:stretch}
+.sq{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-content:start}
+.sq i{aspect-ratio:1;border-radius:8px}
+.lg{display:flex;flex-direction:column;justify-content:space-between}
+.lg .row{display:grid;grid-template-columns:minmax(0,1fr) 96px 160px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--track)}
+.lg .row:last-child{border-bottom:0}
+.lg .hdr{font-size:15px;font-weight:900;color:var(--regal);padding-top:0;border-bottom:2px solid var(--regal)}
+.lg .hdr span:not(:first-child),.lg .pc,.lg .sal{text-align:right}
+.lg .nm{font-weight:500;font-size:15px;display:flex;align-items:center;gap:10px;min-width:0}
+.lg .nm i{width:14px;height:14px;border-radius:4px;flex:none}
+.lg .pc,.lg .sal{font-weight:500;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 4. pay of the most common positions: flip cards, the first one turns once by itself */
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fc{perspective:900px;height:180px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;display:block;width:100%}
+.fc:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:20px}
+.fc .in3{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+.fc:hover .in3{transform:rotateY(-10deg)}
+.fc.on .in3{transform:rotateY(180deg)}
+.fc.on:hover .in3{transform:rotateY(170deg)}
+.fc.peek .in3{animation:peek 1.8s ease-in-out}
+@keyframes peek{0%,100%{transform:none}35%,65%{transform:rotateY(180deg)}}
+.fc .fa{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.fc .front{background:var(--c);color:var(--fg)}
+.fc .back{background:var(--card);border:2px solid var(--c);transform:rotateY(180deg);color:var(--regal)}
+.fc .ic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.28);display:grid;place-items:center}
+.fc .ic svg{width:24px;height:24px}
+.fc .rk{position:absolute;right:16px;top:12px;font-family:var(--num);font-weight:800;font-size:30px;opacity:.5}
+.fc .nm{font-weight:900;font-size:17px;line-height:1.25;margin-top:auto}
+.fc .fld{font-size:12px;opacity:.85}
+.fc .hint{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;opacity:.85}
+.fc .hint svg{width:14px;height:14px}
+.fc .back .bt{font-weight:900;font-size:14px;line-height:1.25}
+.fc .back .sl{font-size:12px;font-weight:700;color:var(--muted);margin-top:auto}
+.fc .back .bn{font-family:var(--num);font-weight:800;font-size:30px;line-height:1;color:var(--blue)}
+.fc .back .bc{font-size:12.5px}
+
+/* 5. requirements: pick a direction, tick your skills, the ring shows the share you cover */
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.picks button{font:inherit;font-size:13.5px;font-weight:700;color:var(--regal);background:var(--bg);border:2px solid transparent;border-radius:999px;padding:6px 13px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.picks button:hover{border-color:var(--blue)}
+.picks button[aria-pressed=true]{background:var(--regal);color:#fff}
+.ghd{font-size:15px;margin:0 0 16px}
+.ghd b{font-weight:900}.ghd span{font-family:var(--num);font-weight:700;color:var(--blue)}
+.chk{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:center}
+.chk .grp{display:grid;gap:8px}
+.chk .grp+.grp{margin-top:18px}
+.chk .gl{font-size:12px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+.chk .gl svg{width:16px;height:16px}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tg button{font:inherit;font-size:14px;font-weight:700;color:var(--regal);background:var(--card);border:2px solid var(--track);border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.tg button:hover{border-color:var(--blue);transform:translateY(-2px)}
+.tg button::before{content:"+";font-family:var(--num);font-weight:700;color:var(--blue)}
+.tg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tg button[aria-pressed=true]::before{content:"✓";color:var(--pear)}
+.tg button small{font-family:var(--num);font-size:11.5px;font-weight:700;background:var(--blue-t);color:var(--blue);border-radius:999px;padding:1px 7px}
+.tg button[aria-pressed=true] small{background:rgba(255,255,255,.2);color:#fff}
+.lad{--n:4;position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-top:2px;max-width:560px}
+.lad::before,.lad::after{content:"";position:absolute;top:13px;left:calc(50% / (var(--n) + 1));height:4px;border-radius:4px}
+.lad::before{right:calc(50% / (var(--n) + 1));background:var(--track)}
+.lad::after{width:calc((100% - 100% / (var(--n) + 1)) * var(--k) / var(--n));background:var(--blue);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.lad button{position:relative;z-index:1;font:inherit;background:none;border:0;padding:0 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--muted);font-size:12.5px;font-weight:700;text-align:center;overflow-wrap:anywhere}
+.lad button small{font-family:var(--num);font-size:11px;color:var(--blue)}
+.lad button i{width:26px;height:26px;border-radius:50%;background:var(--card);border:3px solid var(--track);transition:transform .3s,background .3s,border-color .3s,box-shadow .3s}
+.lad button:hover i{border-color:var(--blue)}
+.lad button.done i{border-color:var(--blue);background:var(--blue)}
+.lad button[aria-pressed=true]{color:var(--regal)}
+.lad+.lad{margin-top:0}
+.lad button[aria-pressed=true] i{transform:scale(1.2);border-color:var(--blue);background:var(--pear);box-shadow:0 0 0 5px rgba(51,64,255,.15)}
+.nx{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-height:62px}
+.nx .lb{font-size:12px;font-weight:700;color:var(--muted)}
+.nx button{font:inherit;font-weight:700;font-size:14px;background:var(--pear);color:var(--ink);border:0;border-radius:999px;padding:8px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:transform .15s}
+.nx button:hover{transform:translateY(-2px)}
+.nx button b{font-family:var(--num)}
+.nx p{margin:0;font-size:13px;font-weight:700}
+.rs{font:inherit;font-size:12.5px;font-weight:700;color:var(--blue);background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;margin:6px auto 0;padding:4px 8px}
+.rs svg{width:14px;height:14px}
+.rs[hidden]{display:none}
+.meter{position:relative;width:260px;height:260px;justify-self:center}
+.meter svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.meter .tr{stroke:var(--track)}
+.meter .vl{stroke:var(--blue);transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.meter .ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 46px;gap:6px}
+.meter .ct b{font-family:var(--num);font-weight:800;font-size:50px;color:var(--blue);line-height:1}
+.meter .ct span{font-size:13px;font-weight:700;line-height:1.3}
+.meter .dl{position:absolute;right:18px;top:26px;background:var(--pear);color:var(--ink);font-family:var(--num);font-weight:800;font-size:14px;border-radius:999px;padding:4px 10px;opacity:0}
+.meter .dl.go{animation:rise 1.2s ease-out}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-24px)}}
+.xp{display:flex;flex-wrap:wrap;gap:8px}.xp span{display:inline-flex;align-items:baseline;gap:6px;background:var(--pear-t);border-radius:12px;padding:6px 11px;font-size:13px;font-weight:700}.xp b{font-family:var(--num);font-size:13px;color:var(--regal)}
+.pick0{margin:0;font-size:15px;font-weight:700;display:flex;gap:10px;align-items:center;line-height:1.45}.pick0 svg{width:22px;height:22px;flex:none;color:var(--blue);transform:rotate(-90deg)}
+.mtr{display:flex;flex-direction:column;align-items:center;gap:4px}
+.say{margin:10px 0 0;text-align:center;font-size:15px;line-height:1.45;max-width:290px}
+.say b{font-weight:900}.say b.v{font-family:var(--num);color:var(--blue)}
+.ghd em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:2px}
+.lad.none::after{width:0}
+.lad{width:100%}.lad.le{width:80%;max-width:448px}
+.consult{margin-top:24px;background:var(--lav-t);border-radius:20px;padding:18px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.consult .ci{width:44px;height:44px;border-radius:14px;background:var(--lav);color:var(--regal);display:grid;place-items:center;flex:none}
+.consult .ci svg{width:24px;height:24px}
+.consult p{margin:0;flex:1 1 260px;font-size:14.5px;line-height:1.45}
+.consult p b{font-weight:900}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;border-radius:999px;padding:10px 18px;transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.cta svg{width:18px;height:18px}
+
+/* 6. benefits: filled circles with a white icon, inside a ring that fills to the share */
+.rings{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 14px}
+.ring{flex:0 0 calc((100% - 56px)/5);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.ring .o{--p:0;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--track) 0);transition:--p 1.2s cubic-bezier(.2,.8,.2,1)}
+.stop.in .ring .o{--p:var(--v)}
+.ring .o span{width:60px;height:60px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px #fff;display:grid;place-items:center;color:#fff}
+.ring .o svg{width:27px;height:27px}
+.ring .pc{font-family:var(--num);font-weight:800;font-size:18px;color:var(--regal)}
+.ring .nm{font-size:13px;font-weight:500;line-height:1.3}
+
+/* 7. the month in short */
+.sums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sm{border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sm b{font-family:var(--num);font-weight:800;font-size:28px;line-height:1.05;color:var(--blue)}
+.sm b.w{font-family:var(--txt);font-weight:900;font-size:18px;line-height:1.2;color:var(--regal)}
+.sm span{font-size:13px;line-height:1.35}
+.s1{background:var(--blue-t)}.s2{background:var(--pear-t)}.s3{background:var(--lav-t)}
+
+.src ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13.5px;color:var(--muted);max-width:80ch}
+.src b{color:var(--regal)}
+.err{background:var(--card);border-radius:24px;padding:24px}
+
+@media (max-width:1000px){
+  .hero{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ring{flex-basis:calc((100% - 28px)/3)}
+  .chk{grid-template-columns:minmax(0,1fr) 250px}
+  .hund{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}.lg .row{grid-template-columns:minmax(0,1fr) 64px 96px;gap:8px}
+  .sums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sums .sm:last-child{grid-column:1/-1}
+}
+@media (max-width:720px){
+  :root{--lane:44px;--gap:28px}
+  .hero{grid-template-columns:1fr}
+  .stop .panel{margin:0 0 0 var(--lane)}
+  .stop.r .panel::before{right:auto;left:-10px}
+  .pin{width:42px;height:42px;border-width:3px}.pin svg{width:19px;height:19px}
+  .panel{padding:22px 18px 24px}
+  .panel::before{top:32px}
+  .heat{grid-template-columns:76px repeat(var(--nc),minmax(0,1fr));gap:3px}.heat .hc{font-size:10.5px;overflow-wrap:normal;writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center;align-self:end;text-align:left;padding:0 0 4px;white-space:nowrap}.heat .lf{display:none}.heat .sh{display:inline}.heat .hr{font-size:11px}.heat .cell{min-height:36px;font-size:11px;border-radius:7px}
+  .ind{min-height:118px;padding:16px}.ind b{font-size:26px}.ind .nm{font-size:14px}
+  .ring{flex-basis:calc((100% - 14px)/2)}
+  .hund{grid-template-columns:minmax(0,1fr)}.lg{justify-content:flex-start}
+  .sq{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;width:100%}
+  .sq i{width:auto;height:auto;aspect-ratio:1;border-radius:5px}
+  .lg .row{grid-template-columns:minmax(0,1fr) 70px 86px;gap:8px}
+  .lg .hdr{font-size:13px}.lg .nm,.lg .pc,.lg .sal{font-size:14px}
+  .starts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fc{height:170px}.fc .fa{padding:14px 12px}.fc .nm{font-size:14px}.fc .rk{font-size:22px;right:10px}.fc .ic{width:38px;height:38px}.fc .back .bn{font-size:22px}
+  .chk{grid-template-columns:1fr;gap:16px}.chk>div:last-child{order:-1}.meter{width:190px;height:190px}.meter .ct b{font-size:38px}.meter .ct{padding:0 34px}.meter .ct span{font-size:12px}
+  .lad button{font-size:10px;gap:4px}.lad button i{width:22px;height:22px}.lad::before,.lad::after{top:11px}.lad button small{font-size:9.5px}
+  .sums{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .heat .cell{opacity:1;transform:none}
+  .fc .back{display:none}.fc.on .back{display:flex;transform:none}.fc .front{backface-visibility:visible}
+}
+</style>
+
+<div class="gut">
+<div class="page">
+  <div class="head"><h1>ვაკანსიების მიმოხილვა <span class="m" id="mlabel"></span></h1><label class="msel" id="msel" hidden><select id="months" aria-label="თვე"></select><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></label></div>
+  <div class="banner">ᲡᲐᲞᲘᲚᲝᲢᲔ ᲠᲔᲟᲘᲛᲘ: ᲛᲝᲜᲐᲪᲔᲛᲔᲑᲘ ᲒᲠᲝᲕᲓᲔᲑᲐ ᲓᲐ ᲘᲜᲤᲝᲠᲛᲐᲪᲘᲣᲚᲘ ᲮᲐᲡᲘᲐᲗᲘᲡᲐᲐ.</div>
+  <main id="app"><div class="err">მონაცემები იტვირთება…</div></main>
+</div>
+</div>
+
+<script>
+/* the career consultation page; until it is set, the button stays on this page */
+var CONSULT_URL='';
+/* consultation text: [0] no experience or nothing chosen, [1] some work experience */
+var CONSULT_TXT=['<b>არ იცი, საიდან დაიწყო?</b> გაიარე კარიერული კონსულტაცია და ერთად დავგეგმოთ.','<b>განიხილავ სამსახურის შეცვლას?</b> თუ კარიერული დახმარება გჭირდება, მოგვმართე.'];
+var ICONS={"shopping-bag": "<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\" /> <path d=\"M3 6h18\" /> <path d=\"M16 10a4 4 0 0 1-8 0\" />", "receipt": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /> <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" /> <path d=\"M12 17.5v-11\" />", "utensils": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" /> <path d=\"M7 2v20\" /> <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\" />", "chef-hat": "<path d=\"M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z\" /> <path d=\"M6 17h12\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "truck": "<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" /> <path d=\"M15 18H9\" /> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" /> <circle cx=\"17\" cy=\"18\" r=\"2\" /> <circle cx=\"7\" cy=\"18\" r=\"2\" />", "package": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /> <path d=\"M12 22V12\" /> <path d=\"m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7\" /> <path d=\"m7.5 4.27 9 5.15\" />", "headset": "<path d=\"M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z\" /> <path d=\"M21 16v2a4 4 0 0 1-4 4h-5\" />", "rotate-cw": "<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" />", "coffee": "<path d=\"M10 2v2\" /> <path d=\"M14 2v2\" /> <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" /> <path d=\"M6 2v2\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "briefcase-business": "<path d=\"M12 12h.01\" /> <path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\" /> <path d=\"M22 13a18.15 18.15 0 0 1-20 0\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "trending-up": "<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /> <polyline points=\"16 7 22 7 22 13\" />", "list-checks": "<path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /> <path d=\"M13 6h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 18h8\" />", "gift": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\" /> <path d=\"M12 8v13\" /> <path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\" /> <path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\" />", "flag": "<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" /> <line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" />", "languages": "<path d=\"m5 8 6 6\" /> <path d=\"m4 14 6-6 2-3\" /> <path d=\"M2 5h12\" /> <path d=\"M7 2h1\" /> <path d=\"m22 22-5-10-5 10\" /> <path d=\"M14 18h6\" />", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "laptop": "<path d=\"M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16\" />", "sprout": "<path d=\"M7 20h10\" /> <path d=\"M10 20c5.5-2.5.8-6.4 3-10\" /> <path d=\"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z\" /> <path d=\"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z\" />", "heart-pulse": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\" />", "coins": "<circle cx=\"8\" cy=\"8\" r=\"6\" /> <path d=\"M18.09 10.37A6 6 0 1 1 10.34 18\" /> <path d=\"M7 6h1v4\" /> <path d=\"m16.71 13.88.7.71-2.82 2.82\" />", "book-open": "<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />", "tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" /> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "dumbbell": "<path d=\"M14.4 14.4 9.6 9.6\" /> <path d=\"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z\" /> <path d=\"m21.5 21.5-1.4-1.4\" /> <path d=\"M3.9 3.9 2.5 2.5\" /> <path d=\"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z\" />", "bus": "<path d=\"M8 6v6\" /> <path d=\"M15 6v6\" /> <path d=\"M2 12h19.6\" /> <path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\" /> <circle cx=\"7\" cy=\"18\" r=\"2\" /> <path d=\"M9 18h5\" /> <circle cx=\"16\" cy=\"18\" r=\"2\" />", "building-2": "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\" /> <path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\" /> <path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\" /> <path d=\"M10 6h4\" /> <path d=\"M10 10h4\" /> <path d=\"M10 14h4\" /> <path d=\"M10 18h4\" />", "sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "message-circle-heart": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" /> <path d=\"M15.8 9.2a2.5 2.5 0 0 0-3.5 0l-.3.4-.35-.3a2.42 2.42 0 1 0-3.2 3.6l3.6 3.5 3.6-3.5c1.2-1.2 1.1-2.7.2-3.7\" />", "banknote": "<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"M6 12h.01M18 12h.01\" />", "landmark": "<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" /> <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" /> <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" /> <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" /> <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" /> <polygon points=\"12 2 20 7 4 7\" />", "concierge-bell": "<path d=\"M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z\" /> <path d=\"M20 16a8 8 0 1 0-16 0\" /> <path d=\"M12 4v4\" /> <path d=\"M10 4h4\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />"};
+function icon(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||'')+'</svg>'}
+var fmt=function(n){return Number(n).toLocaleString('en-US')};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var SITE={linkedin:'LinkedIn'};
+/* sources in a fixed order: LinkedIn, jobs.ge, hr.ge, myjobs.ge, unijobs.ge, the rest, doctor.ge last */
+var SITE_ORD=['linkedin','jobs.ge','hr.ge','myjobs.ge','unijobs.ge'];
+function siteOrder(list){var r=function(x){var i=SITE_ORD.indexOf(x);return x==='doctor.ge'?999:(i<0?100:i)};return list.slice().sort(function(a,b){return r(a)-r(b)||(a<b?-1:a>b?1:0)})}
+var LEVEL_COL={Junior:'#9DA7FF',Intern:'#BBE13C',Middle:'#3340FF',Senior:'#04446B',Top:'#14202B'};
+var BEN_ICON={'ჯანმრთელობის დაზღვევა':'heart-pulse','ბონუსი, პრემია':'coins','კარიერული ზრდა':'trending-up','ტრენინგები':'book-open','კვება':'utensils','ფასდაკლება თანამშრომლისთვის':'tag','სპორტი':'dumbbell','ტრანსპორტი':'bus','დისტანციური ან ჰიბრიდული':'house'};
+var GEN={'იანვარი':'იანვრის','თებერვალი':'თებერვლის','მარტი':'მარტის','აპრილი':'აპრილის','მაისი':'მაისის','ივნისი':'ივნისის','ივლისი':'ივლისის','აგვისტო':'აგვისტოს','სექტემბერი':'სექტემბრის','ოქტომბერი':'ოქტომბრის','ნოემბერი':'ნოემბრის','დეკემბერი':'დეკემბრის'};
+var MOBILE=matchMedia('(max-width:720px)'), CALM=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* shares rounded so the 100 squares add up exactly */
+function hundred(list,total){
+  var raw=list.map(function(x){return 100*x.n/total}), fl=raw.map(Math.floor), left=100-fl.reduce(function(a,b){return a+b},0);
+  raw.map(function(v,i){return [v-fl[i],i]}).sort(function(a,b){return b[0]-a[0]}).slice(0,left).forEach(function(p){fl[p[1]]++});
+  return fl;
+}
+
+/* one road: down the left edge of a panel, across the gap, down the right edge of the next panel */
+function fitBars(){[].forEach.call(document.querySelectorAll('.sbar i'),function(e){e.classList.remove('nt');var t=e.firstChild;if(t&&t.offsetWidth+10>e.clientWidth)e.classList.add('nt')})}
+function drawRoad(){fitBars();
+  var road=document.querySelector('.road'); if(!road)return;
+  var stops=[].slice.call(road.querySelectorAll('.stop')), W=road.clientWidth, H=road.scrollHeight;
+  var mob=MOBILE.matches, lane=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lane'))||78;
+  var rw=mob?18:26, xL=lane/2, xR=W-lane/2, R=mob?0:44, pinS=mob?42:56, d, y0=4;
+  if(mob){
+    var last=stops[stops.length-1];
+    d='M'+xL+' '+y0+' V'+(last.offsetTop+last.offsetHeight-10);
+  }else{
+    d='M'+xL+' '+y0;
+    stops.forEach(function(st,i){
+      var x=i%2?xR:xL, nx=i%2?xL:xR, dir=nx>x?1:-1, bottom=st.offsetTop+st.offsetHeight;
+      if(i===stops.length-1){d+=' V'+(bottom-10);return;}
+      var J=bottom+(parseFloat(getComputedStyle(st).marginBottom)||0)/2;
+      d+=' V'+(J-R)+' A'+R+' '+R+' 0 0 '+(dir>0?0:1)+' '+(x+dir*R)+' '+J
+        +' H'+(nx-dir*R)+' A'+R+' '+R+' 0 0 '+(dir>0?1:0)+' '+nx+' '+(J+R);
+    });
+  }
+  road.querySelector('.rsvg').innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><path d="'+d+'" fill="none" stroke="#3340FF" stroke-width="'+rw+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 10" opacity=".85"/></svg>';
+  stops.forEach(function(st,i){
+    var pin=st.querySelector('.pin'), x=(mob||i%2===0)?xL:xR;
+    pin.style.left=(x-pinS/2)+'px'; pin.style.top=(mob?14:22)+'px';
+  });
+}
+
+function countUp(el){
+  var to=+el.dataset.to, suf=el.dataset.suf||'', t0=null, dur=1100;
+  if(CALM.matches){el.textContent=fmt(to)+suf;return;}
+  function step(t){ if(!t0)t0=t; var k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+    el.textContent=fmt(Math.round(to*e/(to>=1000?10:1))*(to>=1000?10:1))+suf; if(k<1)requestAnimationFrame(step); else el.textContent=fmt(to)+suf;}
+  requestAnimationFrame(step);
+}
+function num(v,suf){return '<span class="big" data-to="'+v+'" data-suf="'+(suf||'')+'">'+fmt(v)+(suf||'')+'</span>'}
+
+function posIcon(n){
+  var m=[[/მოლარე/,'receipt'],[/გაყიდვ|მერჩენდ/,'shopping-bag'],[/კონსულტ/,'tag'],[/საკრედიტო|საბანკო/,'landmark'],[/დარბაზ|მიმტან/,'utensils'],[/სამზარეულ|მზარეულ/,'chef-hat'],
+    [/დამლაგ/,'house'],[/მძღოლ|კურიერ|დისტრიბ/,'truck'],[/საწყობ|მტვირთ/,'package'],[/ოპერატორ|ქოლ/,'headset'],[/ბუღალტ|ფინანს/,'calculator']];
+  for(var i=0;i<m.length;i++)if(m[i][0].test(n))return m[i][1];
+  return 'briefcase-business';
+}
+
+/* skill check for the chosen direction: languages, programs, education and experience */
+var REQ=null, G=null, SEL={edu:-1,exp:-1,sk:{}}, COV=0;
+var EXP_OPT=['არ მაქვს','1 წლამდე','1–3 წელი','3–5 წელი','5+ წელი'];
+function covRaw(){
+  if(!G)return 0; var tot=0, ok=0, ex=Math.max(0,SEL.exp);
+  G.combos.forEach(function(c){ tot+=c[3];
+    if(c[0]>=0&&(SEL.edu<0||c[0]>SEL.edu))return; if(c[1]>ex)return;
+    for(var i=0;i<c[2].length;i++)if(!SEL.sk[c[2][i]])return; ok+=c[3]; });
+  return tot?100*ok/tot:0;
+}
+function picked(){return SEL.edu>=0||SEL.exp>=0||Object.keys(SEL.sk).length>0}
+function gen(n){if(/[A-Za-z]$/.test(n))return n+'-ს';if(/ა$/.test(n))return n.slice(0,-1)+'ის';return n+'ს'}
+function syncUI(){
+  [].forEach.call(document.querySelectorAll('.tg button[data-sk]'),function(b){b.setAttribute('aria-pressed',!!SEL.sk[b.dataset.sk])});
+  [['edu','.lad.le'],['exp','.lad.lx']].forEach(function(q){var lad=document.querySelector(q[1]); if(!lad)return; var v=SEL[q[0]];
+    var bs=[].slice.call(lad.children), pos=-1;
+    bs.forEach(function(b,i){var r=+(b.dataset.edu!=null?b.dataset.edu:b.dataset.exp); if(r===v)pos=i; b.setAttribute('aria-pressed',r===v); b.classList.toggle('done',v>=0&&r<v)});
+    lad.style.setProperty('--k',Math.max(0,pos)); lad.style.setProperty('--n',bs.length-1); lad.classList.toggle('none',v<0);});
+  var rs=document.querySelector('.rs'); if(rs)rs.hidden=!picked();
+  var ct=document.getElementById('ctxt'); if(ct)ct.innerHTML=CONSULT_TXT[SEL.exp>=1?1:0];
+}
+function showCov(){
+  syncUI(); var v=picked()?Math.round(covRaw()):0, el=document.getElementById('cov'); if(!el)return;
+  var vl=document.querySelector('.meter .vl'); vl.style.strokeDashoffset=(326.7*(1-v/100)).toFixed(1);
+  var from=COV, t0=null, dl=document.getElementById('dl');
+  if(v>from&&from>0){dl.textContent='+'+(v-from)+'%';dl.classList.remove('go');void dl.offsetWidth;dl.classList.add('go');}
+  COV=v;
+  var say=document.getElementById('say');
+  say.innerHTML=picked()?'ამ უნარებითა და გამოცდილებით აკმაყოფილებ '+(G.name==='ყველა მიმართულება'?'<b>ყველა</b> ვაკანსიის':'<b>'+esc(gen(G.name))+'</b> ვაკანსიების')+' <b class="v">'+v+'%</b>-ს'
+    :'მონიშნე, რაც იცი: ენები, პროგრამები, განათლება და გამოცდილება.';
+  if(CALM.matches){el.textContent=v+'%';return;}
+  (function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(v-from)*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(step);})(performance.now());
+}
+function chkHTML(){
+  var btn=function(x){return '<button type="button" aria-pressed="false" data-sk="'+esc(x.name)+'">'+esc(x.name)+'<small>'+x.pct+'%</small></button>'};
+  var xp={}; (G.exp||[]).forEach(function(x){xp[x.name]=x.pct});
+  return '<p class="ghd"><b>'+esc(G.name)+'</b> · <span>'+fmt(G.n)+'</span> ვაკანსია<em>ღილაკზე ჩანს, ვაკანსიების რა წილი ითხოვს ამას</em></p>'
+    +'<div class="chk"><div>'
+    +(G.langs.length?'<div class="grp"><span class="gl">'+icon('languages')+'ენები</span><div class="tg">'+G.langs.map(btn).join('')+'</div></div>':'')
+    +(G.progs.length?'<div class="grp"><span class="gl">'+icon('laptop')+'პროგრამები</span><div class="tg">'+G.progs.map(btn).join('')+'</div></div>':'')
+    +'<div class="grp"><span class="gl">'+icon('graduation-cap')+'შენი განათლება</span><div class="lad le none" style="--k:0">'+G.edu.map(function(x,i){return x.name==='პროფესიული'?'':'<button type="button" data-edu="'+i+'" aria-pressed="false"><i></i><span>'+esc(x.name)+'</span></button>'}).join('')+'</div></div>'
+    +'<div class="grp"><span class="gl">'+icon('briefcase-business')+'შენი გამოცდილება</span><div class="lad lx none" style="--k:0">'+EXP_OPT.map(function(x,i){return '<button type="button" data-exp="'+i+'" aria-pressed="false"><i></i><span>'+esc(x)+'</span></button>'}).join('')+'</div></div>'
+    +'</div><div class="mtr"><div class="meter" aria-live="polite"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52" fill="none" stroke-width="12"/><circle class="vl" cx="60" cy="60" r="52" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>'
+    +'<div class="ct"><b id="cov">0%</b></div><span class="dl" id="dl"></span></div>'
+    +'<p class="say" id="say" aria-live="polite"></p><button type="button" class="rs" hidden>'+icon('rotate-cw')+'თავიდან დაწყება</button></div></div>';
+}
+function emptyHTML(){
+  return '<div class="chk"><p class="pick0">'+icon('arrow-right')+'აირჩიე მიმართულება, შემდეგ მონიშნე შენი ენები, პროგრამები, განათლება და გამოცდილება.</p>'
+    +'<div class="mtr"><div class="meter"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52" fill="none" stroke-width="12"/></svg><div class="ct"><b>0%</b></div></div></div></div>';
+}
+function pickGroup(i){
+  G=REQ[i]; SEL={edu:-1,exp:-1,sk:{}}; COV=0;
+  [].forEach.call(document.querySelectorAll('.picks button'),function(b){b.setAttribute('aria-pressed',+b.dataset.g===i)});
+  document.getElementById('chkbox').innerHTML=chkHTML(); showCov(); drawRoad();
+}
+document.addEventListener('click',function(e){
+  var f=e.target.closest('.fc'); if(f){f.classList.remove('peek');var on=f.classList.toggle('on');f.setAttribute('aria-pressed',on);return;}
+  var p=e.target.closest('.picks button'); if(p){pickGroup(+p.dataset.g);return;}
+  var c=e.target.closest('.cta'); if(c&&!CONSULT_URL){e.preventDefault();return;}
+  var b=e.target.closest('.tg button,.lad button,.rs'); if(!b)return;
+  if(b.classList.contains('rs')){SEL={edu:-1,exp:-1,sk:{}};}
+  else if(b.dataset.edu!=null){var v=+b.dataset.edu; SEL.edu=SEL.edu===v?-1:v;}
+  else if(b.dataset.exp!=null){var w=+b.dataset.exp; SEL.exp=SEL.exp===w?-1:w;}
+  else{var k=b.dataset.sk; if(SEL.sk[k])delete SEL.sk[k]; else SEL.sk[k]=1;}
+  showCov();
+});
+
+function render(d){
+  var lv={}; d.levels.forEach(function(x){lv[x.key]=x});
+  document.getElementById('mlabel').textContent=d.label;
+  d.sources=siteOrder(d.sources);
+  var tb=d.cities[0], rest=d.cities.slice(1);
+  var sites=d.sources.map(function(x){return '<span>'+esc(SITE[x]||x)+'</span>'}).join('');
+  var ORD=['Intern','Junior','Middle','Senior','Top'];
+  var lvls=d.levels.filter(function(x){return x.n>0}).sort(function(a,b){return ORD.indexOf(a.key)-ORD.indexOf(b.key)}), share=hundred(lvls,d.known.levels), sh={};
+  lvls.forEach(function(l,i){sh[l.key]=share[i]});
+  var begPct=(sh.Junior||0)+(sh.Intern||0);
+  var html='<section class="hero" aria-label="მთავარი ციფრები">'
+   +'<div class="cap c-blue">'+num(d.n)+'<span class="lbl">ვაკანსია ერთ თვეში</span><div class="sites">'+sites+'</div></div>'
+   +'<div class="cap c-green">'+num(tb.pct,'%')+'<span class="lbl">ვაკანსია თბილისშია</span><p class="cityline">'+rest.map(function(c){return '<span class="nw">'+esc(c.name)+' '+c.pct+'%</span>'}).join(' · ')+'</p></div>'
+   +(d.salary.mean?'<div class="cap c-navy">'+num(d.salary.mean,' ₾')+'<span class="base">'+fmt(d.salary.n)+' ხელფასიანი ვაკანსიიდან</span><span class="lbl">საშუალო ხელფასი</span></div>'
+                  :'<div class="cap c-navy">'+num(d.salary.pct,'%')+'<span class="lbl">ვაკანსია წერს ხელფასს</span></div>')
+   +'<div class="cap c-lav">'+num(begPct,'%')+'<span class="base">'+fmt(d.known.levels)+' ვაკანსიიდან</span><span class="lbl">ეძებს დამწყებს ან სტაჟიორს</span><span class="sub">(სტაჟიორი '+(sh.Intern||0)+'%, დამწყები '+(sh.Junior||0)+'%)</span></div>'
+   +'</section>';
+
+  /* 1. directions: top 3 positions from the database's position column */
+  var maxF=Math.max.apply(null,d.fields.map(function(f){return f.n}))||1;
+  var dirs='<div class="colh"><span>მიმართულება და ყველაზე ხშირი პოზიციები</span><span>რაოდენობა</span></div><div class="dirs">'+d.fields.map(function(f){
+    var t=f.top||[], used=0, segs='', legend='';
+    t.forEach(function(p,i){used+=p.n; segs+='<i class="k'+(i+1)+'" style="flex:'+p.n+'"><b>'+fmt(p.n)+'</b></i>'; legend+='<span class="t'+(i+1)+'">'+esc(p.name)+'</span>';});
+    var rest=f.n-used;
+    return '<div class="dir"><div class="hd"><span class="nm">'+esc(f.name)+'</span><span class="tot">'+fmt(f.n)+'</span></div>'
+      +'<div class="sbar grow" style="width:'+(100*f.n/maxF).toFixed(1)+'%">'+segs+(rest>0?'<i class="k4" style="flex:'+rest+'"><b>'+fmt(rest)+'</b></i>':'')+'</div>'
+      +'<div class="tops">'+legend+(rest>0?'<span class="t4">სხვა პოზიციები</span>':'')+'</div></div>';
+  }).join('')+'</div>';
+
+  /* 2. industries (rows) × positions (columns), like a heat map; the last row and column are the rest */
+  var H=d.heat, core=0; H.rows.forEach(function(r,ri){r.v.forEach(function(v,ci){if(ri<H.rows.length-1&&ci<H.cols.length-1)core=Math.max(core,v)})});
+  function shade(v){var t=core?Math.min(1,v/core):0, a=[237,239,255], b=[51,64,255];
+    return 'rgb('+a.map(function(x,k){return Math.round(x+(b[k]-x)*Math.pow(t,.8))}).join(',')+')'}
+  var inds='<div class="heat" style="--nc:'+H.cols.length+'"><span></span>'+H.cols.map(function(c,ci){return '<span class="hc'+(ci===H.cols.length-1?' rest':'')+'"><span class="lf">'+esc(c)+'</span><span class="sh">'+esc(c.split(' ')[0])+'</span></span>'}).join('')
+    +H.rows.map(function(r,ri){var lastR=ri===H.rows.length-1;
+      return '<span class="hr'+(lastR?' rest':'')+'"><span class="lf">'+esc(r.name)+'</span><span class="sh">'+esc(lastR?'სხვა':r.name)+'</span></span>'+r.v.map(function(v,ci){var rest=lastR||ci===H.cols.length-1, t=core?v/core:0;
+        return '<span class="cell'+(rest?' rest':'')+(!rest&&t>.55?' hot':'')+'" style="'+(rest||!v?'':'background:'+shade(v)+';')+'--d:'+((ri+ci)*40)+'ms">'+(v?fmt(v):'')+'</span>'}).join('')}).join('')+'</div>';
+
+  /* 3. experience as 100 still squares */
+  var sq=''; lvls.forEach(function(l,i){for(var j=0;j<share[i];j++)sq+='<i style="background:'+LEVEL_COL[l.key]+'"></i>';});
+  var lg='<div class="row hdr"><span>პოზიციის დონე</span><span>პროცენტი</span><span>საშუალო ხელფასი</span></div>'+lvls.map(function(l,i){
+    return '<div class="row"><span class="nm"><i style="background:'+LEVEL_COL[l.key]+'"></i><span>'+esc(l.name)+'</span></span><span class="pc">'+share[i]+'%</span><span class="sal">'+(l.mean?fmt(l.mean)+' ₾':'–')+'</span></div>';
+  }).join('');
+  var levels='<div class="hund"><div class="sq" role="img" aria-label="100 ვაკანსია დონეების მიხედვით">'+sq+'</div><div class="lg">'+lg+'</div></div>';
+
+  /* 4. pay of the most common positions */
+  var SC=[['#3340FF','#fff'],['#BBE13C','#14202B'],['#9DA7FF','#04446B']];
+  var starts='<div class="starts">'+d.top_positions.map(function(p,i){
+    var c=SC[i%3];
+    return '<button class="fc" type="button" aria-pressed="false" style="--c:'+c[0]+';--fg:'+c[1]+'"><span class="in3">'
+      +'<span class="fa front"><span class="ic">'+icon(posIcon(p.name))+'</span><span class="rk">0'+(i+1)+'</span><span class="nm">'+esc(p.name)+'</span><span class="fld">'+esc(p.field)+'</span><span class="hint">'+icon('rotate-cw')+'გადაატრიალე</span></span>'
+      +'<span class="fa back"><span class="bt">'+esc(p.name)+'</span><span class="sl">საშუალო ხელფასი</span>'
+      +(p.mean?'<span class="bn">'+fmt(p.mean)+' ₾</span>':'<span class="bc">ხელფასი ცოტა ვაკანსიაშია მითითებული.</span>')
+      +'<span class="bc">'+fmt(p.sal_n)+' ვაკანსიაზე დაყრდნობით</span></span>'
+      +'</span></button>';
+  }).join('')+'</div>';
+
+  /* 5. requirements by direction + career consultation */
+  REQ=d.req;
+  var req='<div class="picks" role="group" aria-label="აირჩიე მიმართულება">'+REQ.map(function(g,i){return '<button type="button" data-g="'+i+'" aria-pressed="false">'+esc(g.name)+'</button>'}).join('')+'</div>'
+    +'<div id="chkbox"></div>'
+    +'<div class="consult"><span class="ci">'+icon('message-circle-heart')+'</span><p id="ctxt">'+CONSULT_TXT[0]+'</p>'
+    +'<a class="cta" href="'+(CONSULT_URL||'#')+'"'+(CONSULT_URL?' target="_blank" rel="noopener"':'')+'>კარიერული კონსულტაცია'+icon('arrow-right')+'</a></div>';
+
+  /* 6. benefits */
+  var ringCols=['#3340FF','#BBE13C','#9DA7FF','#04446B'];
+  var rings='<div class="rings">'+d.benefits.map(function(x,i){
+    return '<div class="ring"><div class="o" style="--c:'+ringCols[i%4]+';--v:'+x.pct+'"><span>'+icon(BEN_ICON[x.name]||'gift')+'</span></div><span class="pc">'+x.pct+'%</span><span class="nm">'+esc(x.name)+'</span></div>';
+  }).join('')+'</div>';
+
+  /* 7. the month in short */
+  var eng=(d.req[0].langs.filter(function(x){return x.name==='ინგლისური'})[0]||{}).pct, F0=d.fields[0], P0=d.top_positions[0], I0=d.industries[0];
+  var sums=[];
+  if(F0)sums.push(['s1','<b class="w">'+esc(F0.name)+'</b>','ყველაზე დიდი მიმართულება: '+fmt(F0.n)+' ვაკანსია']);
+  if(P0)sums.push(['s2','<b class="w">'+esc(P0.name)+'</b>','ყველაზე ხშირი პოზიცია: '+fmt(P0.n)+' ვაკანსია']);
+  sums.push(['s3','<b>'+begPct+'%</b>','ვაკანსია ეძებს დამწყებს ან სტაჟიორს']);
+  if(eng)sums.push(['s1','<b>'+eng+'%</b>','ვაკანსია ითხოვს ინგლისურს']);
+  if(I0)sums.push(['s2','<b class="w">'+esc(I0.name)+'</b>','ყველაზე მოთხოვნადი ინდუსტრია: '+I0.pct+'%']);
+  var sumH='<div class="sums">'+sums.map(function(s){return '<div class="sm '+s[0]+'">'+s[1]+'<span>'+s[2]+'</span></div>'}).join('')+'</div>';
+
+  var mk=d.label.split(' ')[0], y=d.month.slice(0,4), last=new Date(+y,+d.month.slice(5,7),0).getDate();
+  var stops=[
+    ['p-blue','briefcase-business','<h2>მიმართულებები და პოზიციები</h2><span class="base">'+fmt(d.known.fields)+' ვაკანსიიდან, სადაც მიმართულება წერია</span>'+dirs],
+    ['p-pear','building-2','<h2>ყველაზე მოთხოვნადი ინდუსტრიები და პოზიციები</h2><span class="base">ყველა ვაკანსიიდან. უჯრაში ვაკანსიების რაოდენობაა.</span>'+inds],
+    ['p-lav','trending-up','<h2>განცხადებების '+begPct+'% ეძებს დამწყებს ან სტაჟიორს</h2><span class="base">'+fmt(d.known.levels)+' ვაკანსიიდან, სადაც დონე წერია</span>'+levels],
+    ['p-blue','coins','<h2>ყველაზე ხშირი პოზიციების საშუალო ანაზღაურება</h2><span class="base">ყველა ვაკანსიიდან</span>'+starts],
+    ['p-white','list-checks','<h2>რას ითხოვენ: აირჩიე მიმართულება და შეამოწმე უნარები</h2><span class="base">ენები, პროგრამები, განათლება და გამოცდილება</span>'+req],
+    ['p-pear','gift','<h2>ბენეფიტები</h2><span class="base">'+fmt(d.n)+' ვაკანსიიდან</span>'+rings],
+    ['p-navy','flag','<div class="src"><h2>წყაროები</h2><span class="base" style="display:block;margin:4px 0 14px"></span><ul>'
+      +'<li><b>წყაროები:</b> '+esc(d.sources.map(function(x){return SITE[x]||x}).join(', '))+'.</li>'
+      +'<li><b>პერიოდი:</b> 1–'+last+' '+esc(mk)+' '+y+'.</li>'
+      +'<li><b>ინდუსტრია:</b> კომპანიის მიხედვით; სადაც კომპანია უცნობია, ვაკანსიის მიმართულების მიხედვით. დანარჩენი „სხვა ინდუსტრიებშია“.</li>'
+      +'<li><b>საშუალო ხელფასი:</b> ნაჩვენებია მხოლოდ მაშინ, როცა ხელფასს 15 ან მეტი ვაკანსია უთითებს.</li></ul></div>']
+  ];
+  html+='<section class="road"><div class="rsvg"></div>'+stops.map(function(st,i){
+    return '<div class="stop '+(i%2?'r':'l')+'"><span class="pin '+st[0]+'">'+icon(st[1])+'</span><div class="panel">'+st[2]+'</div></div>';
+  }).join('')+'</section>';
+  document.getElementById('app').innerHTML=html;
+  document.getElementById('chkbox').innerHTML=emptyHTML();
+  drawRoad();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawRoad);
+  [].forEach.call(document.querySelectorAll('.hero .big'),countUp);
+  var all=[].slice.call(document.querySelectorAll('.stop'));
+  if(!('IntersectionObserver' in window)||CALM.matches){all.forEach(function(e){e.classList.add('in')});return;}
+  /* the motion plays each time a section comes back into view */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var t=e.target, f=t.querySelector('.fc');
+    if(e.isIntersecting){
+      if(t.classList.contains('in'))return;
+      t.classList.add('in');
+      if(f&&!f.classList.contains('on'))setTimeout(function(){f.classList.remove('peek');void f.offsetWidth;f.classList.add('peek')},700);
+    }else if(t.classList.contains('in')&&!t.querySelector('.meter')){
+      t.classList.remove('in'); if(f)f.classList.remove('peek');
+    }
+  })},{threshold:[0,.18]});
+  all.forEach(function(e){io.observe(e)});
+}
+var rt; addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(drawRoad,120)});
+
+function load(month){
+  fetch('data/'+month+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(render)
+  .catch(function(){document.getElementById('app').innerHTML='<div class="err">მონაცემები ვერ ჩაიტვირთა. გვერდი განაახლე.</div>'});
+}
+var MONTH_SHORT={'01':'იანვარი','02':'თებერვალი','03':'მარტი','04':'აპრილი','05':'მაისი','06':'ივნისი','07':'ივლისი','08':'აგვისტო','09':'სექტემბერი','10':'ოქტომბერი','11':'ნოემბერი','12':'დეკემბერი'};
+function markMonth(m){var s=document.getElementById('months');if(s)s.value=m}
+fetch('data/index.json').then(function(r){return r.json()}).then(function(ix){
+  var want=(location.hash||'').slice(1), ok=ix.editions.some(function(e){return e.month===want});
+  var nav=document.getElementById('months');
+  if(ix.editions.length>1&&!ok){
+    nav.innerHTML=ix.editions.map(function(e){return '<option value="'+e.month+'">'+e.label+'</option>'}).join('');
+    nav.addEventListener('change',function(){location.hash=nav.value});
+    document.getElementById('msel').hidden=false;
+  }
+  var first=ok?want:ix.editions[0].month; markMonth(first); load(first);
+}).catch(function(){document.getElementById('app').innerHTML='<div class="err">მონაცემები ვერ ჩაიტვირთა. გვერდი განაახლე.</div>'});
+addEventListener('hashchange',function(){var h=location.hash.slice(1);if(/^\d{4}-\d{2}$/.test(h)){markMonth(h);load(h)}});
+</script>
+
+<script>
+/* Embedding on smartsupport.ge: tell the parent page how tall the report is, so its iframe fits without a scrollbar. */
+(function(){
+  if(window.parent===window)return;
+  var last=0;
+  function send(){var h=Math.ceil(document.documentElement.scrollHeight);if(h&&h!==last){last=h;try{window.parent.postMessage({smartPathHeight:h},'*')}catch(e){}}}
+  if(window.ResizeObserver)new ResizeObserver(send).observe(document.documentElement);
+  addEventListener('load',send);addEventListener('resize',send);setInterval(send,1500);
+})();
+</script>
+</body></html>
