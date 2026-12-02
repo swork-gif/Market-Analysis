@@ -500,7 +500,7 @@ function render(d){
     ['p-navy','flag','<div class="src"><h2>წყაროები</h2><span class="base" style="display:block;margin:4px 0 14px"></span><ul>'
       +'<li><b>წყაროები:</b> '+esc(d.sources.map(function(x){return SITE[x]||x}).join(', '))+'.</li>'
       +'<li><b>პერიოდი:</b> 1–'+last+' '+esc(mk)+' '+y+'.</li>'
-      +'<li><b>ინდუსტრია:</b> კომპანიის მიხედვით; სადაც კომპანია უცნობია, ვაკანსიის მიმართულების მიხედვით. დანარჩენი „სხვა ინდუსტრიებშია“.</li>'
+      +(SHOW.industries?'<li><b>ინდუსტრია:</b> კომპანიის მიხედვით; სადაც კომპანია უცნობია, ვაკანსიის მიმართულების მიხედვით. დანარჩენი „სხვა ინდუსტრიებშია“.</li>':'')
       +'<li><b>საშუალო ხელფასი:</b> ნაჩვენებია მხოლოდ მაშინ, როცა ხელფასს 15 ან მეტი ვაკანსია უთითებს.</li></ul></div>']
   ].filter(Boolean);
   html+='<section class="road"><div class="rsvg"></div>'+stops.map(function(st,i){
