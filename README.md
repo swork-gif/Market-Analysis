@@ -19,3 +19,11 @@ WordPress-ში ჩასასმელი კოდი: `embed/wordpress.html
 - რეპორტი: https://swork-gif.github.io/Market-Analysis/puls/ (ყველა თვე, თვის გადამრთველით)
 - კონკრეტული თვე: `…/puls/#2026-11`, `…/puls/#2026-10` (ამ დროს გადამრთველი დამალულია)
 - WordPress-ში ჩასასმელი კოდი: `embed/puls-wordpress.html`
+
+## ანალიზი მიმართულების მიხედვით (კვირის რეპორტები)
+
+- HR: https://swork-gif.github.io/Market-Analysis/mimartulebebi/hr/
+  წყარო: artifact „პროფესიების მიმოხილვა“ (https://claude.ai/artifact/G9ZULcBv31r9fwMZJoVjvV), index.html ზუსტად ისე კოპირდება.
+- საიტის განახლება: artifact-ის index.html დააკოპირე mimartulebebi/hr/index.html-ში, commit, push main-ზე.
+  ბოლოში არსებული სკრიპტი ({smartPathHeight}) უნდა დარჩეს, რომ საიტზე ჩარჩომ სიმაღლე თავად აიღოს.
+- WordPress ჩასასმელი კოდი: embed/puls-wordpress.html (მისამართი შეცვალე .../mimartulebebi/hr/-ით).
