@@ -8,10 +8,10 @@
 /* Layout: three pastel stat tiles, then panels of equal width; one pastel road runs down the outer edges and
    wraps around them, like the monthly report but in softer colours. Light only. */
 :root{
-  --blue:#5560FF; --regal:#16142B; --ink:#16142B;
-  --v:#7B84FF; --vio:#7A5CFF; --vp:#E3DBFF; --s:#D9DCFF; --sp:#EEEFFF; --l:#EEFAC2; --lp:#F7FDE3; --y:#E8E2FF; --yp:#F3F0FF; --cy:#DAF0FF; --cyp:#EEF8FF; --cyd:#9ED8FF;
-  --pb:#E3DBFF; --pg:#F7FDE3; --pl:#EEEFFF; --pn:#F3F0FF; --road:#D4CAFF;
-  --bg:#F3F6F8; --card:#FFFFFF; --muted:#5B5876; --track:#E8EAF2; --pb-t:#EFEAFF; --pg-t:#F5FBDD;
+  --blue:#3340FF; --regal:#04446B; --ink:#04446B;
+  --v:#9DA7FF; --vio:#8C96FF; --vp:#E3E6FF; --s:#D3D8FF; --sp:#EDEFFF; --l:#E6F3B5; --lp:#F1F8D8; --y:#DDE1FF; --yp:#EEF0FF; --cy:#E3E6FF; --cyp:#EDEFFF; --cyd:#B3BBFF;
+  --pb:#E3E6FF; --pg:#F1F8D8; --pl:#EDEFFF; --pn:#EEF0FF; --road:#C9CFFF;
+  --bg:#F3F6F8; --card:#FFFFFF; --muted:#4F6A80; --track:#E4E9EE; --pb-t:#EDEFFF; --pg-t:#F1F8D8;
   --num:"Unbounded","Noto Sans Georgian",system-ui,sans-serif; --txt:"Noto Sans Georgian",system-ui,sans-serif;
   --lane:78px; --gap:84px;
   color-scheme:light;
@@ -41,7 +41,7 @@ h1 .m{color:var(--v)}
 .cap .lbl{font-weight:900;font-size:15px;line-height:1.3}
 .cap .per{font-size:13px;font-weight:700;color:var(--muted)}
 .cap .lbl.nw{white-space:nowrap;font-size:clamp(13px,1.35vw,15px)}
-.c1{background:var(--s)}.c2{background:var(--cy)}.c3{background:var(--l)}
+.c1{background:#D3D8FF}.c2{background:#E3E6FF}.c3{background:var(--l)}
 /* popover */
 .slh{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 details.q{position:static}
@@ -59,7 +59,7 @@ details.q .box b{color:var(--blue)}
 .stop .panel{margin:0 var(--lane)}
 .pin{position:absolute;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:4px solid var(--bg);z-index:3;color:var(--regal);box-shadow:0 6px 16px rgba(51,64,255,.12)}
 .pin svg{width:24px;height:24px}
-.p1{background:var(--s)}.p2{background:var(--cy)}.p3{background:var(--l)}.p4{background:var(--vp)}
+.p1{background:#D3D8FF}.p2{background:#E3E6FF}.p3{background:var(--l)}.p4{background:#DDE1FF}
 .panel{position:relative;background:var(--card);border-radius:24px;padding:28px 30px 30px;min-width:0;box-shadow:0 1px 0 rgba(4,68,107,.06)}
 .panel::before{content:"";position:absolute;top:40px;width:22px;height:22px;background:var(--card);transform:rotate(45deg);border-radius:4px}
 .stop.l .panel::before{left:-10px}.stop.r .panel::before{right:-10px}
@@ -128,11 +128,11 @@ details.q .box b{color:var(--blue)}
 .br .tr i{display:block;height:100%;border-radius:99px;background:var(--y)}
 .br.top .tr i{background:var(--v)}
 .br.mid .tr i{background:var(--s)}
-.br.rest .nm{color:var(--muted)}.br.rest .tr i{background:#D9D7E6}
+.br.rest .nm{color:var(--muted)}.br.rest .tr i{background:#DCE1E8}
 .br b{font-family:var(--num);font-size:14px;text-align:right}
 /* pay */
 .pay{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:24px;align-items:center}
-.pay .num{font-size:clamp(44px,5vw,60px);color:var(--v)}
+.pay .num{font-size:clamp(44px,5vw,60px);color:var(--regal)}
 .pay .lbl{font-weight:900;font-size:15px}
 .hist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;height:190px}
 .hist div{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;height:100%;min-width:0}
@@ -174,10 +174,10 @@ details.q .box b{color:var(--blue)}
 .tg button{font:inherit;font-size:14px;font-weight:700;color:var(--regal);background:var(--card);border:2px solid var(--track);border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .2s,border-color .2s,color .2s,transform .15s}
 .tg button:hover{border-color:var(--v);transform:translateY(-2px)}
 .tg button::before{content:"+";font-family:var(--num);font-weight:700;color:var(--v)}
-.tg button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff}
+.tg button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:var(--regal)}
 .tg button[aria-pressed=true]::before{content:"✓";color:var(--l)}
 .tg button small{font-family:var(--num);font-size:11.5px;font-weight:700;background:var(--vp);color:var(--regal);border-radius:999px;padding:1px 7px}
-.tg button[aria-pressed=true] small{background:rgba(255,255,255,.2);color:#fff}
+.tg button[aria-pressed=true] small{background:rgba(255,255,255,.55);color:var(--regal)}
 .lad{--n:4;position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-top:2px;width:100%;max-width:560px}
 .lad.le{width:80%;max-width:448px}
 .lad::before,.lad::after{content:"";position:absolute;top:13px;left:calc(50% / (var(--n) + 1));height:4px;border-radius:4px}
@@ -210,7 +210,7 @@ details.q .box b{color:var(--blue)}
 .consult .ci svg{width:24px;height:24px}
 .consult p{margin:0;flex:1 1 260px;font-size:14.5px;line-height:1.45}
 .consult p b{font-weight:900}
-.cta{display:inline-flex;align-items:center;gap:8px;background:var(--v);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;border-radius:999px;padding:10px 18px;transition:transform .15s}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--v);color:var(--regal);font-weight:700;font-size:14.5px;text-decoration:none;border-radius:999px;padding:10px 18px;transition:transform .15s}
 .cta:hover{transform:translateY(-2px)}
 .cta svg{width:18px;height:18px}
 /* sources */
@@ -254,7 +254,7 @@ details.q .box b{color:var(--blue)}
     <div class="rsvg"></div>
 
     <div class="stop l"><span class="pin p2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6" /> <path d="M18.09 10.37A6 6 0 1 1 10.34 18" /> <path d="M7 6h1v4" /> <path d="m16.71 13.88.7.71-2.82 2.82" /></svg></span><div class="panel">
-      <div class="hd"><h2>რა არის HR-ში საშუალო ხელფასი</h2><span class="base">მხოლოდ ხელფასიანი ვაკანსიებიდან</span></div>
+      <div class="hd"><h2>HR-ის საშუალო ხელფასი</h2><span class="base">მხოლოდ ხელფასიანი ვაკანსიებიდან</span></div>
       <div class="pay">
         <div style="display:grid;gap:8px"><span class="lbl">საშუალო ხელფასი</span><span class="num">1,870 ₾</span><p style="font-size:13.5px;font-weight:700">ხელფასიანი ვაკანსიების უმეტესობა 1,500–2,499 ₾-ს სთავაზობს.</p></div>
         <div class="hist" id="hist"></div>
@@ -315,19 +315,19 @@ details.q .box b{color:var(--blue)}
   var N=109;
   var DATA={"P": {"rec": {"n": 40, "lv": [["დამწყები", 20], ["საშუალო", 11], ["გამოცდილი", 2], ["დონე არ წერია", 7]]}, "mgr": {"n": 32, "lv": [["დამწყები", 12], ["საშუალო", 15], ["გამოცდილი", 3], ["დონე არ წერია", 2]]}, "intern": {"n": 9, "lv": [["სტაჟიორი", 9]]}, "ops": {"n": 9, "lv": [["დამწყები", 4], ["საშუალო", 2], ["დონე არ წერია", 3]]}, "adm": {"n": 7, "lv": [["დამწყები", 4], ["საშუალო", 1], ["დონე არ წერია", 2]]}, "gen": {"n": 7, "lv": [["დამწყები", 3], ["საშუალო", 1], ["გამოცდილი", 1], ["დონე არ წერია", 2]]}, "head": {"n": 5, "lv": [["გამოცდილი", 1], ["ხელმძღვანელი", 4]]}}, "REQ": [{"name": "ყველა HR", "n": 109, "langs": [{"name": "ინგლისური", "pct": 48}, {"name": "რუსული", "pct": 17}, {"name": "გერმანული", "pct": 5}], "progs": [{"name": "MS Office", "pct": 39}, {"name": "Excel", "pct": 14}, {"name": "CRM", "pct": 5}, {"name": "Word", "pct": 4}, {"name": "1C", "pct": 2}, {"name": "ERP", "pct": 2}], "edu": [{"name": "საშუალო", "pct": 4}, {"name": "პროფესიული", "pct": 0}, {"name": "სტუდენტი", "pct": 6}, {"name": "უმაღლესი", "pct": 43}, {"name": "მაგისტრი", "pct": 0}], "exp": [{"name": "1 წლამდე", "pct": 2}, {"name": "1–3 წელი", "pct": 29}, {"name": "3–5 წელი", "pct": 16}, {"name": "5+ წელი", "pct": 5}], "combos": [[-1, 0, [], 22], [3, 2, ["MS Office"], 11], [-1, 0, ["ინგლისური"], 7], [-1, 2, ["ინგლისური"], 4], [3, 3, ["ინგლისური", "რუსული"], 3], [3, 2, ["MS Office", "ინგლისური"], 3], [3, 0, [], 3], [3, 3, ["MS Office", "გერმანული", "ინგლისური"], 3], [3, 3, [], 2], [3, 2, ["Excel", "MS Office", "ინგლისური", "რუსული"], 2], [3, 0, ["ინგლისური", "რუსული"], 2], [-1, 0, ["ინგლისური", "რუსული"], 2], [3, 3, ["Excel", "MS Office", "Word", "ინგლისური", "*"], 2], [-1, 0, ["Excel"], 2], [-1, 2, ["Excel", "MS Office"], 1], [2, 0, ["MS Office"], 1], [-1, 2, ["CRM"], 1], [3, 2, ["Excel"], 1], [3, 3, ["ERP", "MS Office"], 1], [2, 0, ["Excel", "MS Office"], 1], [-1, 0, ["MS Office"], 1], [3, 2, ["MS Office", "Word", "ინგლისური"], 1], [3, 4, ["Excel", "MS Office", "ინგლისური", "რუსული"], 1], [0, 0, ["ინგლისური"], 1], [3, 4, ["MS Office", "ინგლისური", "რუსული"], 1], [2, 0, [], 1], [3, 0, ["CRM", "MS Office", "ინგლისური"], 1], [-1, 2, ["CRM", "MS Office", "ინგლისური"], 1], [2, 2, ["ინგლისური"], 1], [-1, 3, ["CRM", "რუსული"], 1], [3, 2, [], 1], [3, 0, ["MS Office", "ინგლისური"], 1], [0, 0, ["ინგლისური", "რუსული"], 1], [3, 4, ["MS Office", "გერმანული", "ინგლისური"], 1], [-1, 0, ["MS Office", "ინგლისური", "რუსული"], 1], [3, 4, ["1C", "ERP", "ინგლისური"], 1], [0, 2, ["MS Office"], 1], [-1, 3, ["Excel", "ინგლისური"], 1], [-1, 0, ["CRM", "MS Office", "გერმანული", "ინგლისური"], 1], [3, 3, ["MS Office", "ინგლისური"], 1], [-1, 2, [], 1], [3, 0, ["MS Office", "ინგლისური", "რუსული"], 1], [0, 2, [], 1], [-1, 2, ["Excel", "ინგლისური"], 1], [-1, 1, ["1C", "რუსული"], 1], [2, 1, ["ინგლისური"], 1], [3, 0, ["MS Office"], 1], [3, 2, ["Excel", "Word"], 1], [-1, 3, [], 1], [-1, 3, ["ინგლისური", "რუსული"], 1], [3, 3, ["MS Office", "ინგლისური", "რუსული"], 1], [-1, 4, ["ინგლისური"], 1], [2, 0, ["Excel", "MS Office", "ინგლისური"], 1], [-1, 0, ["Excel", "MS Office", "ინგლისური"], 1], [3, 0, ["ინგლისური"], 1]]}, {"name": "რეკრუტერი", "n": 40, "langs": [{"name": "ინგლისური", "pct": 68}, {"name": "გერმანული", "pct": 12}, {"name": "რუსული", "pct": 10}], "progs": [{"name": "MS Office", "pct": 40}, {"name": "CRM", "pct": 8}, {"name": "Excel", "pct": 8}, {"name": "Word", "pct": 8}, {"name": "Outlook", "pct": 5}, {"name": "1C", "pct": 2}], "edu": [{"name": "საშუალო", "pct": 8}, {"name": "პროფესიული", "pct": 0}, {"name": "სტუდენტი", "pct": 5}, {"name": "უმაღლესი", "pct": 38}, {"name": "მაგისტრი", "pct": 0}], "exp": [{"name": "1 წლამდე", "pct": 5}, {"name": "1–3 წელი", "pct": 30}, {"name": "3–5 წელი", "pct": 15}, {"name": "5+ წელი", "pct": 2}], "combos": [[-1, 0, ["ინგლისური"], 6], [-1, 0, [], 5], [3, 3, ["MS Office", "გერმანული", "ინგლისური"], 3], [-1, 2, ["ინგლისური"], 3], [3, 2, ["MS Office", "ინგლისური"], 2], [3, 2, ["MS Office"], 2], [3, 3, ["Excel", "MS Office", "Outlook", "Word", "ინგლისური"], 2], [-1, 2, ["CRM"], 1], [3, 0, [], 1], [-1, 0, ["MS Office"], 1], [0, 0, ["ინგლისური"], 1], [-1, 0, ["ინგლისური", "რუსული"], 1], [-1, 2, ["CRM", "MS Office", "ინგლისური"], 1], [2, 2, ["ინგლისური"], 1], [3, 0, ["MS Office", "ინგლისური"], 1], [0, 0, ["ინგლისური", "რუსული"], 1], [3, 4, ["MS Office", "გერმანული", "ინგლისური"], 1], [-1, 0, ["CRM", "MS Office", "გერმანული", "ინგლისური"], 1], [3, 3, ["MS Office", "ინგლისური"], 1], [3, 0, ["MS Office", "ინგლისური", "რუსული"], 1], [0, 2, [], 1], [-1, 1, ["1C", "რუსული"], 1], [2, 1, ["ინგლისური"], 1], [3, 2, ["Excel", "Word"], 1]]}, {"name": "HR მენეჯერი", "n": 32, "langs": [{"name": "ინგლისური", "pct": 34}, {"name": "რუსული", "pct": 19}], "progs": [{"name": "MS Office", "pct": 50}, {"name": "Excel", "pct": 16}, {"name": "ERP", "pct": 3}], "edu": [{"name": "საშუალო", "pct": 3}, {"name": "პროფესიული", "pct": 0}, {"name": "სტუდენტი", "pct": 3}, {"name": "უმაღლესი", "pct": 53}, {"name": "მაგისტრი", "pct": 0}], "exp": [{"name": "1 წლამდე", "pct": 0}, {"name": "1–3 წელი", "pct": 38}, {"name": "3–5 წელი", "pct": 22}, {"name": "5+ წელი", "pct": 6}], "combos": [[3, 2, ["MS Office"], 7], [-1, 0, [], 7], [-1, 2, ["Excel", "MS Office"], 1], [2, 0, ["MS Office"], 1], [3, 3, ["ინგლისური", "რუსული"], 1], [3, 3, ["ERP", "MS Office"], 1], [3, 4, ["Excel", "MS Office", "ინგლისური", "რუსული"], 1], [3, 0, ["ინგლისური", "რუსული"], 1], [0, 2, ["MS Office"], 1], [-1, 3, ["Excel", "ინგლისური"], 1], [-1, 2, ["Excel", "ინგლისური"], 1], [3, 0, ["MS Office"], 1], [3, 2, ["MS Office", "ინგლისური"], 1], [3, 3, [], 1], [-1, 3, [], 1], [-1, 3, ["ინგლისური", "რუსული"], 1], [3, 3, ["MS Office", "ინგლისური", "რუსული"], 1], [-1, 4, ["ინგლისური"], 1], [3, 2, ["Excel", "MS Office", "ინგლისური", "რუსული"], 1], [3, 0, ["ინგლისური"], 1]]}], "IND": [["ფინანსური მომსახურება", 19], ["ვაჭრობა", 19], ["IT და კომუნიკაციები", 13], ["მომსახურება", 11], ["წარმოება", 6], ["ჯანდაცვა და ფარმაცია", 6], ["ლოჯისტიკა", 5], ["სხვა", 30]]};
   var PROF=[
-    ['intern','HR სტაჟიორი','graduation-cap','#EEFAC2','#16142B','პირველი ნაბიჯი HR-ში, გამოცდილების გარეშეც.',
+    ['intern','HR სტაჟიორი','graduation-cap','#E6F3B5','#04446B','პირველი ნაბიჯი HR-ში, გამოცდილების გარეშეც.',
      ['ეხმარება დოკუმენტების მომზადებაში','მონაწილეობს შერჩევაში','ავსებს და ანახლებს მონაცემებს']],
-    ['adm','HR ადმინისტრატორი','book-open','#EEF8FF','#16142B','პასუხისმგებელია, რომ თანამშრომელთა ყველა დოკუმენტი წესრიგში იყოს.',
+    ['adm','HR ადმინისტრატორი','book-open','#F1F8D8','#04446B','პასუხისმგებელია, რომ თანამშრომელთა ყველა დოკუმენტი წესრიგში იყოს.',
      ['აწარმოებს პირად საქმეებს','აღრიცხავს შვებულებას და დასწრებას','ანახლებს თანამშრომელთა ბაზას']],
-    ['gen','HR გენერალისტი','sparkles','#DAF0FF','#16142B','ცოტ-ცოტას ყველაფერს აკეთებს, ხშირად პატარა კომპანიაში.',
+    ['gen','HR გენერალისტი','sparkles','#EDEFFF','#04446B','ცოტ-ცოტას ყველაფერს აკეთებს, ხშირად პატარა კომპანიაში.',
      ['ეხმარება ახალ თანამშრომელს ადაპტაციაში','აწარმოებს HR დოკუმენტაციას','მონაწილეობს შერჩევაში']],
-    ['ops','HR სპეციალისტი','laptop','#EDE8FF','#16142B','HR-ის ყოველდღიური საქმე: დოკუმენტები, მონაცემები, თანამშრომელთა კითხვები.',
+    ['ops','HR სპეციალისტი','laptop','#E3E6FF','#04446B','HR-ის ყოველდღიური საქმე: დოკუმენტები, მონაცემები, თანამშრომელთა კითხვები.',
      ['აწარმოებს HR დოკუმენტაციას','პასუხობს თანამშრომელთა მოთხოვნებს','ეხმარება შერჩევასა და ადაპტაციაში']],
-    ['rec','რეკრუტერი','headset','#E3DBFF','#16142B','ადამიანი, ვინც კომპანიისთვის ახალ თანამშრომლებს პოულობს.',
+    ['rec','რეკრუტერი','headset','#D9DDFF','#04446B','ადამიანი, ვინც კომპანიისთვის ახალ თანამშრომლებს პოულობს.',
      ['აქვეყნებს ვაკანსიებს','ეძებს კანდიდატებს LinkedIn-ზე და საიტებზე','არჩევს რეზიუმეებს და ატარებს გასაუბრებებს']],
-    ['mgr','HR მენეჯერი','briefcase-business','#D9DCFF','#16142B','უძღვება კომპანიის HR საქმეს: შერჩევიდან შეფასებამდე.',
+    ['mgr','HR მენეჯერი','briefcase-business','#CFD4FF','#04446B','უძღვება კომპანიის HR საქმეს: შერჩევიდან შეფასებამდე.',
      ['აწყობს HR წესებსა და პროცესებს','ამზადებს შრომით ხელშეკრულებებს','ზრუნავს თანამშრომელთა მოტივაციასა და განვითარებაზე']],
-    ['head','HR-ის ხელმძღვანელი','trending-up','#CDD1FF','#16142B','უძღვება HR მიმართულებას და HR გუნდს.',
+    ['head','HR-ის ხელმძღვანელი','trending-up','#C4CAFF','#04446B','უძღვება HR მიმართულებას და HR გუნდს.',
      ['გეგმავს HR სტრატეგიას','მართავს HR გუნდს','მენეჯმენტთან ერთად იღებს გადაწყვეტილებებს']]
   ];
   var LVG={'სტაჟიორი':'სტაჟიორს','დამწყები':'დამწყებს','საშუალო':'საშუალო დონის სპეციალისტს','გამოცდილი':'გამოცდილ სპეციალისტს','ხელმძღვანელი':'ხელმძღვანელს'};
@@ -439,7 +439,7 @@ details.q .box b{color:var(--blue)}
         d+=' V'+(J-R)+' A'+R+' '+R+' 0 0 '+(dir>0?0:1)+' '+(x+dir*R)+' '+J+' H'+(nx-dir*R)+' A'+R+' '+R+' 0 0 '+(dir>0?1:0)+' '+nx+' '+(J+R);
       });
     }
-    road.querySelector('.rsvg').innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><path d="'+d+'" fill="none" stroke="#D4CAFF" stroke-width="'+rw+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 10" opacity=".9"/></svg>';
+    road.querySelector('.rsvg').innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><path d="'+d+'" fill="none" stroke="#C9CFFF" stroke-width="'+rw+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 10" opacity=".9"/></svg>';
     stops.forEach(function(st,i){var pin=st.querySelector('.pin'), x=(mob||i%2===0)?xL:xR; pin.style.left=(x-pinS/2)+'px'; pin.style.top=(mob?14:22)+'px';});
   }
   pickGroup(0);
