@@ -34,9 +34,13 @@ h2{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:900;line-height:1.2}
 .mo.e{fill:#9AABBA}
 .yr{font-family:var(--txt);font-size:10.5px;font-weight:700;fill:var(--muted)}
 .vl{font-family:var(--num);font-size:12.5px;font-weight:800}
+.nt{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:10px 14px;background:#EEF5EC;border-radius:14px;font-size:13px;font-weight:500;color:var(--regal)}
+.nt b{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--hippie);color:#fff;font-family:var(--num);font-size:11px;font-weight:800}
 @media (max-width:620px){
   body{padding:0}
   .card{border-radius:20px;padding:20px 16px}
+  .nt{font-size:12px;padding:9px 12px}
+}
 </style>
 </head>
 <body>
@@ -46,6 +50,7 @@ h2{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:900;line-height:1.2}
     <div class="lg"><span style="--c:#04446B"><i></i>ვაკანსიები</span><span style="--c:#5C9454"><i></i>საშუალო ხელფასი</span></div>
   </div>
   <div class="ch" id="ch" role="img" aria-label="ვაკანსიებისა და საშუალო ხელფასის ცვლილება თვეების მიხედვით"></div>
+  <p class="nt"><b aria-hidden="true">i</b><span>საშუალო ხელფასი ითვლება მხოლოდ იმ ვაკანსიებით, რომლებშიც ხელფასი მითითებულია.</span></p>
 </section>
 
 <script>
