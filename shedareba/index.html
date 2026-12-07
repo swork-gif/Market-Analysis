@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>თვეების შედარება</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700;900&family=Unbounded:wght@600;800&display=swap">
+<style>
+/* Month comparison: one line chart (vacancies and average salary, each on its own axis),
+   then the month list. Months without data stay on the axis and in the list, empty. */
+:root{
+  --regal:#04446B; --pear:#BBE13C; --leaf:#4F8257; --hippie:#5C9454; --lilac:#ECE7FF;
+  --bg:#F3F6F8; --card:#fff; --muted:#4F6A80; --track:#E4E9EE; --soft:#C9D3DC;
+  --num:"Unbounded","Noto Sans Georgian",system-ui,sans-serif; --txt:"Noto Sans Georgian",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--regal);font-family:var(--txt);line-height:1.45;padding:16px}
+.card{max-width:1120px;margin:0 auto;background:var(--card);border-radius:26px;padding:26px 28px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:10px}
+h2{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:900;line-height:1.2}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;font-weight:700}
+.lg span{display:flex;align-items:center;gap:8px}
+.lg i{width:22px;height:4px;border-radius:4px;background:var(--c)}
+.lg i::after{content:"";display:block;width:10px;height:10px;border-radius:50%;background:var(--c);margin:-3px auto 0;border:2px solid #fff;box-sizing:content-box}
+.ch{position:relative;width:100%}
+.ch svg{display:block;width:100%;height:auto;overflow:visible}
+.ax{font-family:var(--txt);font-size:11px;font-weight:700;fill:var(--muted)}
+.axn{font-family:var(--num);font-size:10.5px;font-weight:600;fill:var(--muted)}
+.mo{font-family:var(--txt);font-size:12px;font-weight:700;fill:var(--regal)}
+.mo.e{fill:#9AABBA}
+.yr{font-family:var(--txt);font-size:10.5px;font-weight:700;fill:var(--muted)}
+.vl{font-family:var(--num);font-size:12.5px;font-weight:800}
+.tb{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:14px;font-size:14px}
+.tb th{font-size:12px;font-weight:900;color:var(--muted);text-align:left;padding:0 14px 2px}
+.tb th:not(:first-child),.tb td:not(:first-child){text-align:right}
+.tb td{background:#EEF3F7;padding:11px 14px;font-weight:700}
+.tb td:first-child{border-radius:14px 0 0 14px;font-weight:900;white-space:nowrap}
+.tb td:last-child{border-radius:0 14px 14px 0}
+.tb td b{font-family:var(--num);font-size:15px;font-weight:800}
+.tb tr.e td{background:#F6F8FA;color:#9AABBA}
+.tb tr.e td:first-child{font-weight:700}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+@media (max-width:620px){
+  body{padding:0}
+  .card{border-radius:20px;padding:20px 16px}
+  .tb{font-size:13px}.tb td{padding:10px}.tb td b{font-size:13px}.tb th{padding:0 10px 2px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<section class="card" aria-labelledby="t">
+  <div class="hd">
+    <h2 id="t">თვეების შედარება</h2>
+    <div class="lg"><span style="--c:#04446B"><i></i>ვაკანსიები</span><span style="--c:#5C9454"><i></i>საშუალო ხელფასი</span></div>
+  </div>
+  <div class="ch" id="ch" role="img" aria-label="ვაკანსიებისა და საშუალო ხელფასის ცვლილება თვეების მიხედვით"></div>
+  <table class="tb">
+    <thead><tr><th>თვე</th><th><span class="dot" style="--c:#04446B"></span>ვაკანსიები</th><th><span class="dot" style="--c:#5C9454"></span>საშუალო ხელფასი</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+</section>
+
+<script>
+(function(){
+  /* fallback, used when data.json cannot be read; keep in step with data.json */
+  var FALLBACK={"months":[
+    {"ym":"2026-10","label":"ოქტომბერი 2026","n":8029,"sal":1540},
+    {"ym":"2026-11","label":"ნოემბერი 2026","n":5685,"sal":1630},
+    {"ym":"2026-12","label":"დეკემბერი 2026","n":null,"sal":null},
+    {"ym":"2027-01","label":"იანვარი 2027","n":null,"sal":null},
+    {"ym":"2027-02","label":"თებერვალი 2027","n":null,"sal":null},
+    {"ym":"2027-03","label":"მარტი 2027","n":null,"sal":null},
+    {"ym":"2027-04","label":"აპრილი 2027","n":null,"sal":null},
+    {"ym":"2027-05","label":"მაისი 2027","n":null,"sal":null},
+    {"ym":"2027-06","label":"ივნისი 2027","n":null,"sal":null}]};
+  var SHORT=['იან','თებ','მარ','აპრ','მაი','ივნ','ივლ','აგვ','სექ','ოქტ','ნოე','დეკ'];
+  var C_N='#04446B', C_S='#5C9454';
+  var M=[];
+  function fmt(x){return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  function has(m){return m.n!=null&&m.sal!=null}
+  function nice(x){var p=Math.pow(10,Math.floor(Math.log10(x))), f=x/p; return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+
+  function table(){
+    document.getElementById('tb').innerHTML=M.map(function(m){
+      return has(m)?'<tr><td>'+m.label+'</td><td><b>'+fmt(m.n)+'</b></td><td><b>'+fmt(m.sal)+' ₾</b></td></tr>'
+                   :'<tr class="e"><td>'+m.label+'</td><td>—</td><td>—</td></tr>';
+    }).join('');
+  }
+
+  /* smooth line through the points (Catmull-Rom); with more months the lines bend and cross */
+  function path(pts){
+    if(pts.length<2)return '';
+    var d='M'+pts[0][0]+' '+pts[0][1];
+    for(var i=0;i<pts.length-1;i++){
+      var p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2, t=.18;
+      d+=' C'+(p1[0]+(p2[0]-p0[0])*t)+' '+(p1[1]+(p2[1]-p0[1])*t)+' '+(p2[0]-(p3[0]-p1[0])*t)+' '+(p2[1]-(p3[1]-p1[1])*t)+' '+p2[0]+' '+p2[1];
+    }
+    return d;
+  }
+
+  function chart(){
+    var box=document.getElementById('ch'), W=Math.max(300,box.clientWidth), mob=W<560;
+    var H=mob?250:300, L=mob?40:58, R=mob?40:58, T=26, B=46, iw=W-L-R, ih=H-T-B;
+    var data=M.filter(has);
+    var nMax=nice(Math.max.apply(null,data.map(function(m){return m.n}).concat([1]))*1.15);
+    var sMax=nice(Math.max.apply(null,data.map(function(m){return m.sal}).concat([1]))*1.15);
+    var x=function(i){return L+(M.length>1?iw*i/(M.length-1):iw/2)};
+    var yN=function(v){return T+ih*(1-v/nMax)}, yS=function(v){return T+ih*(1-v/sMax)};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg">';
+    for(var k=0;k<=4;k++){
+      var yy=T+ih*k/4;
+      s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#E4E9EE" stroke-width="1"/>';
+      s+='<text class="axn" x="'+(L-8)+'" y="'+(yy+4)+'" text-anchor="end">'+(mob&&nMax*(1-k/4)>=1000?(Math.round(nMax*(1-k/4)/100)/10)+'k':fmt(nMax*(1-k/4)))+'</text>';
+      s+='<text class="axn" x="'+(W-R+8)+'" y="'+(yy+4)+'">'+fmt(sMax*(1-k/4))+'</text>';
+    }
+    s+='<text class="ax" x="'+(L-8)+'" y="'+(T-12)+'" text-anchor="end" style="fill:'+C_N+'">ვაკანსია</text>';
+    s+='<text class="ax" x="'+(W-R+8)+'" y="'+(T-12)+'" style="fill:'+C_S+'">₾</text>';
+    M.forEach(function(m,i){
+      var e=!has(m), mm=+m.ym.slice(5)-1, yr=m.ym.slice(0,4);
+      s+='<line x1="'+x(i)+'" x2="'+x(i)+'" y1="'+T+'" y2="'+(T+ih)+'" stroke="'+(e?'#EEF1F4':'#E4E9EE')+'" stroke-dasharray="'+(e?'3 5':'0')+'"/>';
+      s+='<text class="mo'+(e?' e':'')+'" x="'+x(i)+'" y="'+(T+ih+18)+'" text-anchor="middle">'+SHORT[mm]+'</text>';
+      if(i===0||mm===0)s+='<text class="yr" x="'+x(i)+'" y="'+(T+ih+34)+'" text-anchor="middle">'+yr+'</text>';
+    });
+    var idx=M.map(function(m,i){return has(m)?i:-1}).filter(function(i){return i>=0});
+    var pN=idx.map(function(i){return [x(i),yN(M[i].n)]}), pS=idx.map(function(i){return [x(i),yS(M[i].sal)]});
+    s+='<path d="'+path(pN)+'" fill="none" stroke="'+C_N+'" stroke-width="4" stroke-linecap="round"/>';
+    s+='<path d="'+path(pS)+'" fill="none" stroke="'+C_S+'" stroke-width="4" stroke-linecap="round"/>';
+    var roomy=iw/Math.max(1,M.length-1)>=70;
+    idx.forEach(function(i,j){
+      var a=pN[j], b=pS[j], nUp=a[1]<=b[1];
+      s+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="6.5" fill="'+C_N+'" stroke="#fff" stroke-width="2.5"/>';
+      s+='<circle cx="'+b[0]+'" cy="'+b[1]+'" r="6.5" fill="'+C_S+'" stroke="#fff" stroke-width="2.5"/>';
+      if(!roomy)return;
+      var anc=j===0&&idx.length>1?'start':(j===idx.length-1&&idx.length>1&&i===M.length-1?'end':'middle'), dx=anc==='start'?-4:anc==='end'?4:0;
+      s+='<text class="vl" x="'+(a[0]+dx)+'" y="'+(a[1]+(nUp?-14:24))+'" text-anchor="'+anc+'" fill="'+C_N+'">'+fmt(M[i].n)+'</text>';
+      s+='<text class="vl" x="'+(b[0]+dx)+'" y="'+(b[1]+(nUp?24:-14))+'" text-anchor="'+anc+'" fill="'+C_S+'">'+fmt(M[i].sal)+' ₾</text>';
+    });
+    box.innerHTML=s+'</svg>';
+  }
+
+  function draw(){table();chart();}
+  function start(d){M=(d&&d.months&&d.months.length)?d.months:FALLBACK.months;draw();}
+  fetch('data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(start).catch(function(){start(FALLBACK)});
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(chart,120)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(M.length)chart()});
+})();
+</script>
+
+<script>
+/* Embedding on smartsupport.ge: tell the parent page how tall this block is, so its iframe fits without a scrollbar. */
+(function(){
+  if(window.parent===window)return;
+  var last=0;
+  function send(){var h=Math.ceil(document.documentElement.scrollHeight);if(h&&h!==last){last=h;try{window.parent.postMessage({smartPathHeight:h},'*')}catch(e){}}}
+  if(window.ResizeObserver)new ResizeObserver(send).observe(document.documentElement);
+  addEventListener('load',send);addEventListener('resize',send);setInterval(send,1500);
+})();
+</script>
+</body>
+</html>
