@@ -271,35 +271,44 @@ section.s{padding-block:26px 6px;scroll-margin-top:150px}
 /* 09. month comparison */
 #s10 .sh{align-items:center}
 #s10 .sh p{max-width:none}
-.mcscope{font-size:13px;font-weight:700;color:var(--navy)}
+.mcbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px}
+.mcbar label{display:grid;gap:4px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--navy)}
+.mcbar select{appearance:none;font:inherit;font-size:14px;font-weight:700;letter-spacing:0;color:var(--navy);background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2301406B' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);border-radius:12px;padding:9px 36px 9px 12px;min-width:170px;cursor:pointer}
+.mcscope{font-size:13px;font-weight:700;color:var(--navy);margin-left:auto;align-self:center}
 .mcscope b{display:inline-block;background:var(--white);border-radius:99px;padding:4px 12px;margin-left:6px;color:var(--violet)}
+.mct3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .mct{gap:10px}
 .mc-big{font-size:38px;color:var(--navy)}
-.mccol{display:flex;align-items:flex-end;gap:8px;height:96px;padding-top:4px}
+.mccol{display:flex;align-items:flex-end;gap:10px;height:96px;padding-top:4px}
 .mccol div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
 .mccol b{font-family:var(--n);font-size:11px;font-weight:700;color:var(--navy);white-space:nowrap}
-.mccol i{display:block;width:100%;max-width:56px;border-radius:8px 8px 3px 3px;background:#A9AFFE;min-height:3px;transition:height .4s}
-.mccol div:last-child i{background:var(--violet)}
-.mccol span{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.mccol .na i{background:repeating-linear-gradient(45deg,#E3E7EF 0 4px,#F5F6FB 4px 8px)}
+.mccol i{display:block;width:100%;max-width:64px;border-radius:8px 8px 3px 3px;min-height:3px;transition:height .4s}
+.mccol span{font-size:11px;color:var(--muted);white-space:nowrap}
+.mccol .na i{background:repeating-linear-gradient(45deg,#E3E7EF 0 4px,#F5F6FB 4px 8px)!important}
 .mcd{font-size:12.5px;color:var(--ink);line-height:1.4}
 .mcd b{color:var(--navy)}
-.mcd .up,.mcb .up,.mcbg .up{color:var(--violet);font-weight:700}
-.mcd .dn,.mcb .dn,.mcbg .dn{color:var(--navy);font-weight:700}
-.mcd .eq,.mcb .eq,.mcbg .eq{color:var(--muted);font-weight:700}
+#s10 .up{color:var(--violet);font-weight:700}#s10 .dn{color:var(--navy);font-weight:700}#s10 .eq{color:var(--muted);font-weight:700}
 .mclg span{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:12px;color:var(--muted)}
 .mclg i{display:inline-block;width:18px;height:10px;border-radius:99px}
 .mcb{display:grid;gap:10px}
 .mcb .row{display:grid;grid-template-columns:minmax(0,220px) 1fr 140px;gap:10px;align-items:center;font-size:13px}
-.mcb-s .row{grid-template-columns:minmax(0,150px) 1fr 104px}
-.mcb .nm{font-weight:700;color:var(--navy);line-height:1.2}
+.mcb .nm,.mcdb .nm{font-weight:700;color:var(--navy);line-height:1.2}
 .mcb .tr{display:grid;gap:3px}
 .mcb .tr span{display:block;height:9px;border-radius:99px;background:#EEF1F6;overflow:hidden}
 .mcb .tr span i{display:block;height:100%;border-radius:99px;transition:width .4s}
-.mcb .row.on{background:var(--vt);border-radius:10px;margin:-4px -6px;padding:4px 6px}
-.mcb .row.on .nm{color:var(--violet)}
+.mcb .row.on,.mcdb .row.on{background:var(--vt);border-radius:10px;margin:-4px -6px;padding:4px 6px}
+.mcb .row.on .nm,.mcdb .row.on .nm{color:var(--violet)}
 .mcb .v{font-family:var(--n);font-size:11px;text-align:right;color:var(--navy);line-height:1.35}
 .mcb .v em{display:block;font-style:normal;font-family:var(--f);font-size:11.5px}
+/* average salary: two dots on one line */
+.mcdb{display:grid;gap:11px}
+.mcdb .row{display:grid;grid-template-columns:minmax(0,150px) 1fr 112px;gap:10px;align-items:center;font-size:13px}
+.mcdb .tr{position:relative;height:14px}
+.mcdb .tr::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:2px;background:#EEF1F6}
+.mcdb .tr s{position:absolute;top:5px;height:4px;border-radius:2px;background:#C9CDFE;text-decoration:none}
+.mcdb .tr i{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;box-shadow:0 0 0 2px var(--white)}
+.mcdb .v{font-family:var(--n);font-size:11px;text-align:right;color:var(--navy);white-space:nowrap}
+.mcdb .v small{font-size:10px;color:var(--muted)}
 .mcbg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .mcbg .c{background:var(--bg);border-radius:14px;padding:10px 11px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .mcbg .c.hi{background:var(--vt)}
@@ -310,14 +319,13 @@ section.s{padding-block:26px 6px;scroll-margin-top:150px}
 .mcbg .bl s{display:block;height:6px;border-radius:99px;background:#E3E7EF;overflow:hidden;text-decoration:none}
 .mcbg .bl s i{display:block;height:100%;border-radius:99px}
 .mcbg .bl em{font-style:normal;font-family:var(--n);text-align:right;color:var(--navy)}
-.mcbg .bd{font-size:11.5px}
-.mcl{list-style:none;counter-reset:m;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin:0;padding:0}
-.mcl li{counter-increment:m;position:relative;padding-left:28px;font-size:13.5px;color:var(--ink);line-height:1.45}
+.mcl{list-style:none;counter-reset:m;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;margin:0;padding:0}
+.mcl li{counter-increment:m;position:relative;padding-left:30px;font-size:13.5px;color:var(--ink);line-height:1.45}
 .mcl li::before{content:counter(m);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:6px;background:var(--white);color:var(--violet);font-family:var(--n);font-size:10.5px;font-weight:800;display:grid;place-content:center}
-.mcl li b{color:var(--navy)}
-.mean .mcsub{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-top:6px}
+.mcl li b{display:block;color:var(--navy);font-size:14px;margin-bottom:2px}
 @media (max-width:1000px){.mcbg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.mcb .row{grid-template-columns:minmax(0,104px) 1fr 96px}.mcb-s .row{grid-template-columns:minmax(0,104px) 1fr 92px}.mc-big{font-size:32px}.mcl{grid-template-columns:minmax(0,1fr)}.mcbg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.mct3{grid-template-columns:minmax(0,1fr)}.mcscope{margin-left:0;flex-basis:100%}}
+@media (max-width:620px){.mcb .row{grid-template-columns:minmax(0,104px) 1fr 96px}.mcdb .row{grid-template-columns:minmax(0,96px) 1fr 100px}.mc-big{font-size:32px}.mcl{grid-template-columns:minmax(0,1fr)}.mcbg{grid-template-columns:repeat(2,minmax(0,1fr))}.mcbar label{flex:1}.mcbar select{min-width:0;width:100%}}
 </style>
 </head>
 <body>
@@ -472,14 +480,19 @@ section.s{padding-block:26px 6px;scroll-margin-top:150px}
   <section class="s" id="s10">
     <div class="sh"><span class="no">09</span><h2>თვეების შედარება</h2><p>როგორ შეიცვალა ბაზარი წინა თვესთან შედარებით.</p></div>
     <div class="grid">
-      <p class="mcscope w4" id="mcScope"></p>
-      <div class="t pt mct"><span class="lbl">ვაკანსიების რაოდენობა</span><span class="num mc-big" id="mcN">–</span><div class="mccol" id="mcNc"></div><p class="mcd" id="mcNd"></p></div>
-      <div class="t lt mct"><span class="lbl">საშუალო ხელფასი</span><span class="num mc-big" id="mcS">–</span><div class="mccol" id="mcSc"></div><p class="mcd" id="mcSd"></p></div>
-      <div class="t vt mct"><span class="lbl">ხელფასი წერია განცხადებაში</span><span class="num mc-big" id="mcP">–</span><div class="mccol" id="mcPc"></div><p class="mcd" id="mcPd"></p></div>
-      <div class="t mct"><span class="lbl">ეძებენ სტაჟიორს ან დამწყებს</span><span class="num mc-big" id="mcE">–</span><div class="mccol" id="mcEc"></div><p class="mcd" id="mcEd"></p></div>
+      <div class="mcbar w4">
+        <label><span>თვე</span><select id="mcA"></select></label>
+        <label><span>შეადარე</span><select id="mcB"></select></label>
+        <p class="mcscope" id="mcScope"></p>
+      </div>
+      <div class="mct3 w4">
+        <div class="t pt mct"><span class="lbl">ვაკანსიების რაოდენობა</span><span class="num mc-big" id="mcN">–</span><div class="mccol" id="mcNc"></div><p class="mcd" id="mcNd"></p></div>
+        <div class="t lt mct"><span class="lbl">საშუალო ხელფასი</span><span class="num mc-big" id="mcS">–</span><div class="mccol" id="mcSc"></div><p class="mcd" id="mcSd"></p></div>
+        <div class="t vt mct"><span class="lbl">ეძებენ სტაჟიორს ან დამწყებს</span><span class="num mc-big" id="mcE">–</span><div class="mccol" id="mcEc"></div><p class="mcd" id="mcEd"></p></div>
+      </div>
       <div class="t w4"><h3>ვაკანსიები მიმართულებების მიხედვით</h3><div class="lg mclg" id="mcLg"></div><div class="mcb" id="mcFn"></div><p class="note" id="mcFnNote"></p></div>
-      <div class="t w2"><h3>საშუალო ხელფასი მიმართულებების მიხედვით</h3><div class="lg mclg" id="mcLg2"></div><div class="mcb mcb-s" id="mcSal"></div><p class="note" id="mcSalNote"></p></div>
-      <div class="t w2"><h3 id="mcBenHead">ბენეფიტები</h3><div class="mcbg" id="mcBen"></div><p class="note">რამდენ ვაკანსიაშია ბენეფიტი ტექსტში პირდაპირ დასახელებული. პ.პ. – პროცენტული პუნქტი.</p></div>
+      <div class="t w2"><h3>საშუალო ხელფასი მიმართულებების მიხედვით</h3><div class="lg mclg" id="mcLg2"></div><div class="mcdb" id="mcSal"></div><p class="note" id="mcSalNote"></p></div>
+      <div class="t w2"><h3 id="mcBenHead">ბენეფიტები</h3><div class="mcbg" id="mcBen"></div><p class="note">რამდენ ვაკანსიაშია ბენეფიტი ტექსტში პირდაპირ დასახელებული.</p></div>
       <div class="mean w4" id="mean10"></div>
       <div class="t w4"><p class="note" id="mcHow"></p></div>
     </div>
@@ -846,122 +859,127 @@ var D={"fns": ["გაყიდვები", "საცალო ვაჭრ�
 <script>
 var CMP={"months":[{"ym":"2026-10","label":"ოქტომბერი 2026"},{"ym":"2026-11","label":"ნოემბერი 2026"}],"fns":["გაყიდვები","საცალო ვაჭრობა","ლოჯისტიკა","HoReCa: მომსახურება და სამზარეულო","ადმინისტრირება","საბანკო მომსახურება","ფინანსები და ბუღალტერია","მომხმარებელთა მომსახურება","სერვისი და დასუფთავება","ტექნიკური პერსონალი","ოპერაციები","ჯანდაცვა","მარკეტინგი","IT","დაცვა","წარმოება","ინჟინერია","მენეჯმენტი","განათლება","მშენებლობა","კომპლაიანსი და ხარისხი","HR","სამართალი","შესყიდვები","ანალიტიკა","დიზაინი","გართობა და სათამაშო ბიზნესი","დაზღვევა"],"other":"სხვა / დაუზუსტებელი","benefits":["ჯანმრთელობის დაზღვევა","ბონუსი, პრემია","კარიერული ზრდა","ტრენინგები","კვება","სპორტი","ფასდაკლება თანამშრომლისთვის","ტრანსპორტი","დისტანციური ან ჰიბრიდული"],"show":{"საცალო ვაჭრობა":"მაღაზიის პერსონალი","საბანკო მომსახურება":"საბანკო და საკრედიტო სპეციალისტი","HoReCa: მომსახურება და სამზარეულო":"სამზარეულო და დარბაზის მომსახურება","ჯანდაცვა":"მედიცინა და ფარმაცია","განათლება":"სწავლება","დაზღვევა":"სადაზღვევო სპეციალისტი","გართობა და სათამაშო ბიზნესი":"სათამაშო დარბაზის თანამშრომელი"},"base":"2026 წლის 2 დეკემბრის მდგომარეობით","stats":{"ALL":[{"n":8029,"sal_n":2683,"sal_avg":1540,"lvl_n":7422,"entry":5281,"ben":{"ჯანმრთელობის დაზღვევა":2299,"ტრანსპორტი":514,"კვება":1349,"კარიერული ზრდა":1694,"დისტანციური ან ჰიბრიდული":381,"ტრენინგები":1429,"ბონუსი, პრემია":1839,"ფასდაკლება თანამშრომლისთვის":538,"სპორტი":523}},{"n":5685,"sal_n":1726,"sal_avg":1630,"lvl_n":4372,"entry":3037,"ben":{"ბონუსი, პრემია":915,"ტრენინგები":743,"კარიერული ზრდა":718,"ჯანმრთელობის დაზღვევა":1044,"კვება":577,"დისტანციური ან ჰიბრიდული":259,"ფასდაკლება თანამშრომლისთვის":290,"ტრანსპორტი":277,"სპორტი":263}}],"გაყიდვები":[{"n":1010,"sal_n":440,"sal_avg":1540,"lvl_n":952,"entry":630,"ben":{"კარიერული ზრდა":300,"ჯანმრთელობის დაზღვევა":291,"ბონუსი, პრემია":498,"კვება":87,"ტრენინგები":183,"დისტანციური ან ჰიბრიდული":58,"ფასდაკლება თანამშრომლისთვის":78,"სპორტი":67,"ტრანსპორტი":59}},{"n":665,"sal_n":286,"sal_avg":1680,"lvl_n":567,"entry":373,"ben":{"ბონუსი, პრემია":294,"ჯანმრთელობის დაზღვევა":139,"კარიერული ზრდა":141,"ტრანსპორტი":28,"დისტანციური ან ჰიბრიდული":59,"ტრენინგები":112,"ფასდაკლება თანამშრომლისთვის":55,"კვება":34,"სპორტი":38}}],"საცალო ვაჭრობა":[{"n":869,"sal_n":364,"sal_avg":1190,"lvl_n":835,"entry":757,"ben":{"კარიერული ზრდა":318,"ჯანმრთელობის დაზღვევა":350,"კვება":107,"ბონუსი, პრემია":383,"ტრენინგები":228,"ფასდაკლება თანამშრომლისთვის":90,"სპორტი":46,"ტრანსპორტი":25,"დისტანციური ან ჰიბრიდული":10}},{"n":500,"sal_n":207,"sal_avg":1190,"lvl_n":460,"entry":414,"ben":{"ბონუსი, პრემია":146,"ტრენინგები":64,"კარიერული ზრდა":108,"ჯანმრთელობის დაზღვევა":103,"ფასდაკლება თანამშრომლისთვის":34,"სპორტი":15,"კვება":42,"ტრანსპორტი":10,"დისტანციური ან ჰიბრიდული":4}}],"ლოჯისტიკა":[{"n":741,"sal_n":414,"sal_avg":1490,"lvl_n":708,"entry":630,"ben":{"ტრანსპორტი":98,"კვება":119,"კარიერული ზრდა":122,"ჯანმრთელობის დაზღვევა":187,"ბონუსი, პრემია":126,"სპორტი":49,"ფასდაკლება თანამშრომლისთვის":47,"ტრენინგები":30,"დისტანციური ან ჰიბრიდული":26}},{"n":477,"sal_n":250,"sal_avg":1740,"lvl_n":415,"entry":343,"ben":{"ბონუსი, პრემია":82,"ტრენინგები":24,"კარიერული ზრდა":65,"ჯანმრთელობის დაზღვევა":98,"კვება":36,"სპორტი":30,"ტრანსპორტი":57,"დისტანციური ან ჰიბრიდული":12,"ფასდაკლება თანამშრომლისთვის":24}}],"HoReCa: მომსახურება და სამზარეულო":[{"n":636,"sal_n":200,"sal_avg":1630,"lvl_n":613,"entry":522,"ben":{"კვება":424,"ჯანმრთელობის დაზღვევა":192,"ბონუსი, პრემია":85,"ტრანსპორტი":98,"ტრენინგები":58,"კარიერული ზრდა":112,"ფასდაკლება თანამშრომლისთვის":77,"სპორტი":44,"დისტანციური ან ჰიბრიდული":2}},{"n":459,"sal_n":149,"sal_avg":1600,"lvl_n":412,"entry":339,"ben":{"კვება":177,"ტრენინგები":26,"ტრანსპორტი":63,"ჯანმრთელობის დაზღვევა":82,"ფასდაკლება თანამშრომლისთვის":43,"კარიერული ზრდა":46,"სპორტი":22,"ბონუსი, პრემია":41,"დისტანციური ან ჰიბრიდული":3}}],"ადმინისტრირება":[{"n":542,"sal_n":206,"sal_avg":1410,"lvl_n":521,"entry":445,"ben":{"ტრენინგები":74,"კვება":105,"ტრანსპორტი":28,"ბონუსი, პრემია":80,"ჯანმრთელობის დაზღვევა":127,"ფასდაკლება თანამშრომლისთვის":42,"სპორტი":36,"კარიერული ზრდა":80,"დისტანციური ან ჰიბრიდული":9}},{"n":326,"sal_n":116,"sal_avg":1290,"lvl_n":280,"entry":240,"ben":{"ბონუსი, პრემია":39,"კარიერული ზრდა":46,"ჯანმრთელობის დაზღვევა":65,"ფასდაკლება თანამშრომლისთვის":19,"კვება":35,"ტრენინგები":36,"სპორტი":19,"ტრანსპორტი":14,"დისტანციური ან ჰიბრიდული":6}}],"საბანკო მომსახურება":[{"n":557,"sal_n":34,"sal_avg":1380,"lvl_n":496,"entry":389,"ben":{"ჯანმრთელობის დაზღვევა":270,"ტრენინგები":211,"ფასდაკლება თანამშრომლისთვის":1,"ბონუსი, პრემია":154,"კარიერული ზრდა":165,"დისტანციური ან ჰიბრიდული":12,"ტრანსპორტი":1,"სპორტი":7,"კვება":9}},{"n":263,"sal_n":14,"sal_avg":null,"lvl_n":199,"entry":157,"ben":{"ბონუსი, პრემია":54,"ტრენინგები":77,"კარიერული ზრდა":31,"ჯანმრთელობის დაზღვევა":86,"სპორტი":2,"კვება":5,"დისტანციური ან ჰიბრიდული":3,"ტრანსპორტი":2}}],"ფინანსები და ბუღალტერია":[{"n":231,"sal_n":59,"sal_avg":2550,"lvl_n":222,"entry":86,"ben":{"კვება":19,"ჯანმრთელობის დაზღვევა":67,"ფასდაკლება თანამშრომლისთვის":13,"დისტანციური ან ჰიბრიდული":20,"ტრენინგები":18,"კარიერული ზრდა":23,"ტრანსპორტი":7,"ბონუსი, პრემია":7,"სპორტი":12}},{"n":208,"sal_n":57,"sal_avg":2610,"lvl_n":180,"entry":72,"ben":{"ტრენინგები":17,"კარიერული ზრდა":24,"დისტანციური ან ჰიბრიდული":10,"ჯანმრთელობის დაზღვევა":49,"ტრანსპორტი":11,"ფასდაკლება თანამშრომლისთვის":9,"კვება":14,"სპორტი":12,"ბონუსი, პრემია":10}}],"მომხმარებელთა მომსახურება":[{"n":352,"sal_n":141,"sal_avg":1410,"lvl_n":321,"entry":266,"ben":{"ტრანსპორტი":18,"ბონუსი, პრემია":129,"ტრენინგები":105,"სპორტი":19,"ჯანმრთელობის დაზღვევა":113,"ფასდაკლება თანამშრომლისთვის":23,"დისტანციური ან ჰიბრიდული":72,"კარიერული ზრდა":108,"კვება":16}},{"n":199,"sal_n":47,"sal_avg":1230,"lvl_n":143,"entry":122,"ben":{"ბონუსი, პრემია":43,"ტრენინგები":60,"კარიერული ზრდა":32,"ჯანმრთელობის დაზღვევა":43,"დისტანციური ან ჰიბრიდული":24,"ტრანსპორტი":3,"ფასდაკლება თანამშრომლისთვის":9,"კვება":5,"სპორტი":5}}],"სერვისი და დასუფთავება":[{"n":254,"sal_n":118,"sal_avg":1070,"lvl_n":241,"entry":230,"ben":{"ტრენინგები":8,"ჯანმრთელობის დაზღვევა":42,"ფასდაკლება თანამშრომლისთვის":12,"ტრანსპორტი":17,"კვება":84,"სპორტი":26,"ბონუსი, პრემია":22,"კარიერული ზრდა":18}},{"n":189,"sal_n":87,"sal_avg":1180,"lvl_n":180,"entry":170,"ben":{"ჯანმრთელობის დაზღვევა":22,"ტრენინგები":4,"ბონუსი, პრემია":7,"კვება":29,"ტრანსპორტი":10,"ფასდაკლება თანამშრომლისთვის":8,"სპორტი":4,"კარიერული ზრდა":5}}],"ტექნიკური პერსონალი":[{"n":334,"sal_n":97,"sal_avg":1830,"lvl_n":316,"entry":169,"ben":{"კარიერული ზრდა":31,"კვება":45,"ჯანმრთელობის დაზღვევა":93,"ტრენინგები":48,"ფასდაკლება თანამშრომლისთვის":30,"სპორტი":40,"ბონუსი, პრემია":49,"ტრანსპორტი":27,"დისტანციური ან ჰიბრიდული":5}},{"n":178,"sal_n":50,"sal_avg":2190,"lvl_n":145,"entry":58,"ben":{"ტრენინგები":25,"ჯანმრთელობის დაზღვევა":27,"ფასდაკლება თანამშრომლისთვის":9,"ბონუსი, პრემია":18,"კარიერული ზრდა":17,"სპორტი":9,"ტრანსპორტი":10,"კვება":20,"დისტანციური ან ჰიბრიდული":1}}],"ოპერაციები":[{"n":209,"sal_n":91,"sal_avg":1540,"lvl_n":188,"entry":141,"ben":{"კარიერული ზრდა":54,"დისტანციური ან ჰიბრიდული":14,"ტრენინგები":34,"ჯანმრთელობის დაზღვევა":65,"ბონუსი, პრემია":35,"სპორტი":14,"ფასდაკლება თანამშრომლისთვის":13,"კვება":31,"ტრანსპორტი":14}},{"n":154,"sal_n":61,"sal_avg":1750,"lvl_n":104,"entry":81,"ben":{"კვება":11,"სპორტი":5,"ჯანმრთელობის დაზღვევა":33,"ფასდაკლება თანამშრომლისთვის":5,"ტრენინგები":22,"ბონუსი, პრემია":26,"კარიერული ზრდა":22,"ტრანსპორტი":12,"დისტანციური ან ჰიბრიდული":10}}],"ჯანდაცვა":[{"n":229,"sal_n":36,"sal_avg":1160,"lvl_n":196,"entry":93,"ben":{"ჯანმრთელობის დაზღვევა":45,"კვება":10,"ტრენინგები":55,"ფასდაკლება თანამშრომლისთვის":25,"ბონუსი, პრემია":16,"კარიერული ზრდა":26,"დისტანციური ან ჰიბრიდული":3,"ტრანსპორტი":4,"სპორტი":20}},{"n":152,"sal_n":40,"sal_avg":1050,"lvl_n":116,"entry":74,"ben":{"სპორტი":13,"ტრანსპორტი":6,"კვება":8,"ჯანმრთელობის დაზღვევა":35,"ტრენინგები":31,"ფასდაკლება თანამშრომლისთვის":7,"დისტანციური ან ჰიბრიდული":2,"ბონუსი, პრემია":15,"კარიერული ზრდა":20}}],"მარკეტინგი":[{"n":230,"sal_n":52,"sal_avg":1790,"lvl_n":211,"entry":95,"ben":{"ბონუსი, პრემია":43,"ჯანმრთელობის დაზღვევა":51,"ფასდაკლება თანამშრომლისთვის":18,"კვება":28,"კარიერული ზრდა":51,"ტრენინგები":17,"დისტანციური ან ჰიბრიდული":34,"სპორტი":25,"ტრანსპორტი":7}},{"n":135,"sal_n":28,"sal_avg":1740,"lvl_n":95,"entry":45,"ben":{"ბონუსი, პრემია":18,"კვება":5,"ჯანმრთელობის დაზღვევა":12,"დისტანციური ან ჰიბრიდული":17,"კარიერული ზრდა":5,"ტრენინგები":6,"სპორტი":4,"ფასდაკლება თანამშრომლისთვის":2,"ტრანსპორტი":4}}],"IT":[{"n":133,"sal_n":15,"sal_avg":2890,"lvl_n":110,"entry":35,"ben":{"ჯანმრთელობის დაზღვევა":26,"კვება":11,"ტრენინგები":8,"სპორტი":7,"ფასდაკლება თანამშრომლისთვის":3,"დისტანციური ან ჰიბრიდული":26,"ტრანსპორტი":4,"ბონუსი, პრემია":4,"კარიერული ზრდა":8}},{"n":119,"sal_n":13,"sal_avg":null,"lvl_n":102,"entry":30,"ben":{"დისტანციური ან ჰიბრიდული":28,"ჯანმრთელობის დაზღვევა":25,"კარიერული ზრდა":16,"ბონუსი, პრემია":11,"სპორტი":5,"ფასდაკლება თანამშრომლისთვის":6,"ტრანსპორტი":2,"ტრენინგები":15,"კვება":9}}],"დაცვა":[{"n":121,"sal_n":59,"sal_avg":1320,"lvl_n":117,"entry":103,"ben":{"ჯანმრთელობის დაზღვევა":39,"ტრანსპორტი":10,"კვება":35,"კარიერული ზრდა":21,"დისტანციური ან ჰიბრიდული":5,"სპორტი":10,"ფასდაკლება თანამშრომლისთვის":17,"ტრენინგები":13,"ბონუსი, პრემია":11}},{"n":95,"sal_n":45,"sal_avg":1140,"lvl_n":85,"entry":75,"ben":{"ტრენინგები":8,"ჯანმრთელობის დაზღვევა":26,"კარიერული ზრდა":16,"კვება":16,"სპორტი":10,"ფასდაკლება თანამშრომლისთვის":11,"ტრანსპორტი":4,"ბონუსი, პრემია":7,"დისტანციური ან ჰიბრიდული":2}}],"წარმოება":[{"n":106,"sal_n":47,"sal_avg":1740,"lvl_n":99,"entry":71,"ben":{"კვება":24,"ბონუსი, პრემია":15,"კარიერული ზრდა":16,"სპორტი":10,"ჯანმრთელობის დაზღვევა":33,"ფასდაკლება თანამშრომლისთვის":8,"ტრენინგები":8,"ტრანსპორტი":5}},{"n":78,"sal_n":33,"sal_avg":1790,"lvl_n":67,"entry":49,"ben":{"კვება":16,"ჯანმრთელობის დაზღვევა":15,"ტრენინგები":4,"ბონუსი, პრემია":8,"კარიერული ზრდა":9,"სპორტი":5,"ტრანსპორტი":2,"დისტანციური ან ჰიბრიდული":1,"ფასდაკლება თანამშრომლისთვის":1}}],"ინჟინერია":[{"n":85,"sal_n":9,"sal_avg":null,"lvl_n":70,"entry":15,"ben":{"კვება":9,"ტრენინგები":16,"სპორტი":2,"ჯანმრთელობის დაზღვევა":14,"ფასდაკლება თანამშრომლისთვის":1,"ბონუსი, პრემია":6,"კარიერული ზრდა":9,"ტრანსპორტი":1,"დისტანციური ან ჰიბრიდული":5}},{"n":76,"sal_n":12,"sal_avg":null,"lvl_n":52,"entry":10,"ben":{"კარიერული ზრდა":7,"სპორტი":9,"ჯანმრთელობის დაზღვევა":12,"კვება":7,"ფასდაკლება თანამშრომლისთვის":4,"ტრენინგები":7,"დისტანციური ან ჰიბრიდული":5,"ბონუსი, პრემია":3,"ტრანსპორტი":1}}],"მენეჯმენტი":[{"n":94,"sal_n":15,"sal_avg":3390,"lvl_n":88,"entry":12,"ben":{"ტრანსპორტი":5,"სპორტი":5,"ჯანმრთელობის დაზღვევა":21,"ფასდაკლება თანამშრომლისთვის":3,"ბონუსი, პრემია":17,"კარიერული ზრდა":14,"კვება":6,"დისტანციური ან ჰიბრიდული":15,"ტრენინგები":10}},{"n":75,"sal_n":12,"sal_avg":null,"lvl_n":54,"entry":7,"ben":{"კარიერული ზრდა":3,"ჯანმრთელობის დაზღვევა":11,"დისტანციური ან ჰიბრიდული":13,"კვება":4,"ბონუსი, პრემია":8,"ტრენინგები":4,"ფასდაკლება თანამშრომლისთვის":2,"სპორტი":2}}],"განათლება":[{"n":142,"sal_n":14,"sal_avg":null,"lvl_n":128,"entry":47,"ben":{"ტრენინგები":99,"კარიერული ზრდა":14,"კვება":16,"ჯანმრთელობის დაზღვევა":7,"დისტანციური ან ჰიბრიდული":9,"ბონუსი, პრემია":5,"ტრანსპორტი":6,"სპორტი":6,"ფასდაკლება თანამშრომლისთვის":1}},{"n":70,"sal_n":6,"sal_avg":null,"lvl_n":40,"entry":18,"ben":{"ტრენინგები":49,"კარიერული ზრდა":6,"ტრანსპორტი":2,"კვება":9,"დისტანციური ან ჰიბრიდული":3,"ჯანმრთელობის დაზღვევა":4}}],"მშენებლობა":[{"n":81,"sal_n":9,"sal_avg":null,"lvl_n":79,"entry":9,"ben":{"ბონუსი, პრემია":5,"ტრენინგები":6,"კარიერული ზრდა":9,"ჯანმრთელობის დაზღვევა":14,"სპორტი":5,"ტრანსპორტი":1,"კვება":4,"ფასდაკლება თანამშრომლისთვის":2,"დისტანციური ან ჰიბრიდული":1}},{"n":53,"sal_n":6,"sal_avg":null,"lvl_n":38,"entry":7,"ben":{"კვება":2,"ბონუსი, პრემია":1,"კარიერული ზრდა":2,"ჯანმრთელობის დაზღვევა":3,"დისტანციური ან ჰიბრიდული":2,"ტრანსპორტი":1,"სპორტი":1,"ტრენინგები":1}}],"კომპლაიანსი და ხარისხი":[{"n":72,"sal_n":16,"sal_avg":1600,"lvl_n":70,"entry":35,"ben":{"ტრანსპორტი":11,"კვება":12,"კარიერული ზრდა":15,"ჯანმრთელობის დაზღვევა":17,"დისტანციური ან ჰიბრიდული":3,"ტრენინგები":18,"სპორტი":3,"ფასდაკლება თანამშრომლისთვის":1,"ბონუსი, პრემია":4}},{"n":51,"sal_n":9,"sal_avg":null,"lvl_n":34,"entry":16,"ben":{"ტრენინგები":12,"სპორტი":1,"ჯანმრთელობის დაზღვევა":9,"ფასდაკლება თანამშრომლისთვის":1,"კვება":2,"დისტანციური ან ჰიბრიდული":4,"ტრანსპორტი":1,"ბონუსი, პრემია":1,"კარიერული ზრდა":1}}],"HR":[{"n":63,"sal_n":18,"sal_avg":1710,"lvl_n":58,"entry":35,"ben":{"ტრენინგები":25,"კვება":6,"ჯანმრთელობის დაზღვევა":14,"კარიერული ზრდა":14,"ბონუსი, პრემია":15,"ფასდაკლება თანამშრომლისთვის":1,"სპორტი":7,"დისტანციური ან ჰიბრიდული":5,"ტრანსპორტი":3}},{"n":50,"sal_n":11,"sal_avg":null,"lvl_n":44,"entry":17,"ben":{"ბონუსი, პრემია":5,"ტრენინგები":13,"სპორტი":8,"ჯანმრთელობის დაზღვევა":10,"კარიერული ზრდა":7,"დისტანციური ან ჰიბრიდული":4,"კვება":5,"ფასდაკლება თანამშრომლისთვის":2}}],"სამართალი":[{"n":71,"sal_n":9,"sal_avg":null,"lvl_n":67,"entry":25,"ben":{"დისტანციური ან ჰიბრიდული":9,"სპორტი":3,"ჯანმრთელობის დაზღვევა":17,"ტრენინგები":1,"ბონუსი, პრემია":6,"კვება":7,"კარიერული ზრდა":8,"ტრანსპორტი":5}},{"n":39,"sal_n":4,"sal_avg":null,"lvl_n":37,"entry":17,"ben":{"ჯანმრთელობის დაზღვევა":5,"ფასდაკლება თანამშრომლისთვის":1,"კარიერული ზრდა":6,"ტრენინგები":3,"კვება":1,"სპორტი":1}}],"შესყიდვები":[{"n":77,"sal_n":18,"sal_avg":2170,"lvl_n":74,"entry":30,"ben":{"კარიერული ზრდა":14,"კვება":13,"დისტანციური ან ჰიბრიდული":3,"ჯანმრთელობის დაზღვევა":23,"ბონუსი, პრემია":5,"ტრანსპორტი":7,"სპორტი":7,"ფასდაკლება თანამშრომლისთვის":8,"ტრენინგები":5}},{"n":38,"sal_n":8,"sal_avg":null,"lvl_n":36,"entry":15,"ben":{"კვება":7,"კარიერული ზრდა":8,"სპორტი":7,"ჯანმრთელობის დაზღვევა":11,"ფასდაკლება თანამშრომლისთვის":6,"ბონუსი, პრემია":4,"დისტანციური ან ჰიბრიდული":2,"ტრანსპორტი":2,"ტრენინგები":1}}],"ანალიტიკა":[{"n":32,"sal_n":2,"sal_avg":null,"lvl_n":24,"entry":9,"ben":{"ბონუსი, პრემია":2,"კარიერული ზრდა":5,"ჯანმრთელობის დაზღვევა":6,"ტრენინგები":4,"ფასდაკლება თანამშრომლისთვის":1,"კვება":2,"დისტანციური ან ჰიბრიდული":2,"სპორტი":1}},{"n":34,"sal_n":0,"sal_avg":null,"lvl_n":19,"entry":8,"ben":{"კარიერული ზრდა":1,"ჯანმრთელობის დაზღვევა":1,"დისტანციური ან ჰიბრიდული":4}}],"დიზაინი":[{"n":50,"sal_n":9,"sal_avg":null,"lvl_n":47,"entry":10,"ben":{"ფასდაკლება თანამშრომლისთვის":2,"ჯანმრთელობის დაზღვევა":13,"ბონუსი, პრემია":3,"ტრენინგები":4,"კვება":10,"სპორტი":1,"დისტანციური ან ჰიბრიდული":3,"კარიერული ზრდა":8}},{"n":29,"sal_n":9,"sal_avg":null,"lvl_n":17,"entry":6,"ben":{"ბონუსი, პრემია":3,"კარიერული ზრდა":4,"სპორტი":3,"ჯანმრთელობის დაზღვევა":5,"კვება":2,"ტრენინგები":1,"ფასდაკლება თანამშრომლისთვის":1,"დისტანციური ან ჰიბრიდული":2}}],"გართობა და სათამაშო ბიზნესი":[{"n":22,"sal_n":15,"sal_avg":1050,"lvl_n":21,"entry":20,"ben":{"ბონუსი, პრემია":10,"ტრენინგები":12,"კარიერული ზრდა":9,"სპორტი":13,"ჯანმრთელობის დაზღვევა":12,"კვება":4,"ტრანსპორტი":1,"ფასდაკლება თანამშრომლისთვის":1}},{"n":17,"sal_n":10,"sal_avg":null,"lvl_n":14,"entry":14,"ben":{"ბონუსი, პრემია":6,"სპორტი":8,"ჯანმრთელობის დაზღვევა":5,"ტრენინგები":5,"კარიერული ზრდა":3,"ფასდაკლება თანამშრომლისთვის":1}}],"დაზღვევა":[{"n":10,"sal_n":1,"sal_avg":null,"lvl_n":9,"entry":3,"ben":{"ჯანმრთელობის დაზღვევა":9,"ტრენინგები":1,"კარიერული ზრდა":3}},{"n":7,"sal_n":3,"sal_avg":null,"lvl_n":6,"entry":3,"ben":{"ჯანმრთელობის დაზღვევა":6,"კარიერული ზრდა":2,"ტრანსპორტი":1,"დისტანციური ან ჰიბრიდული":1,"ტრენინგები":1}}],"სხვა / დაუზუსტებელი":[{"n":676,"sal_n":175,"sal_avg":1710,"lvl_n":541,"entry":369,"ben":{"ტრენინგები":130,"ჯანმრთელობის დაზღვევა":141,"ბონუსი, პრემია":104,"კარიერული ზრდა":119,"კვება":106,"ტრანსპორტი":52,"დისტანციური ან ჰიბრიდული":30,"ფასდაკლება თანამშრომლისთვის":20,"სპორტი":38}},{"n":949,"sal_n":153,"sal_avg":1870,"lvl_n":431,"entry":257,"ben":{"ტრენინგები":115,"დისტანციური ან ჰიბრიდული":37,"კარიერული ზრდა":65,"ჯანმრთელობის დაზღვევა":102,"კვება":76,"სპორტი":25,"ფასდაკლება თანამშრომლისთვის":30,"ტრანსპორტი":31,"ბონუსი, პრემია":65}}]}};
 /* 09. month comparison: every month counted the same way from the current All sheet (data: CMP, built by compare.py).
-   Charts show every month in CMP (up to the last 6); changes compare the newest month with the one before it.
+   Two dropdowns: „თვე“ (the month shown) and „შეადარე“ (an earlier month to compare with); default = newest vs the one before.
    Follows the direction chosen in the top panel; with no direction it shows the whole market.
    Salary = average (300–20,000 ₾, rounded to 10), shown only with 15+ salaried vacancies. */
 (function(){
-  var C=window.CMP; if(!C)return;
-  var M=C.months.slice(-6), off=C.months.length-M.length, L=M.length-1, P=L-1;
+  var C=window.CMP; if(!C||C.months.length<2)return;
+  var M=C.months, A=M.length-1, B=A-1;
   function $(i){return document.getElementById(i)}
   function f(n){return Number(n).toLocaleString('en-US')}
   function pc(a,b){return b?Math.round(a/b*100):0}
-  function st(k){return C.stats[k].slice(off)}
   function nm(k){return k==='ALL'?'მთელი ბაზარი':(C.show[k]||k)}
-  var MN=M.map(function(m){return m.label.split(' ')[0]});
-  var AB={'იანვარი':'იან','თებერვალი':'თებ','მარტი':'მარ','აპრილი':'აპრ','მაისი':'მაი','ივნისი':'ივნ','ივლისი':'ივლ','აგვისტო':'აგვ','სექტემბერი':'სექ','ოქტომბერი':'ოქტ','ნოემბერი':'ნოე','დეკემბერი':'დეკ'};
-  function sh(i){return M.length>3?AB[MN[i]]||MN[i]:MN[i]}
-  function gen(m){return m.replace(/ი$/,'')+'თან'}
-  function loc(m){return m.replace(/ი$/,'')+'ში'}
-  function onm(m){return m.replace(/ი$/,'')+'ზე'}
-  function col(i){return i===L?'var(--violet)':i===P?'#A9AFFE':'#D6D9FF'}
-  var mP=MN[P], mL=MN[L], VS=mL+' '+gen(mP);
+  function mn(i){return M[i].label.split(' ')[0]}
+  function stem(m){return m.replace(/ი$/,'')}
+  function loc(m){return stem(m)+'ში'}
+  function gen(m){return stem(m)+'თან'}
   function chg(a,b){return a?Math.round((b-a)/a*100):null}
   function cls(d){return d>0?'up':d<0?'dn':'eq'}
-  function pctTxt(d){return d===null?'':d===0?'<span class="eq">უცვლელი</span>':'<span class="'+cls(d)+'">'+(d>0?'+':'−')+Math.abs(d)+'%</span>'}
-  function ppTxt(d){return d===0?'<span class="eq">უცვლელი</span>':'<span class="'+cls(d)+'">'+(d>0?'+':'−')+Math.abs(d)+' პ.პ.</span>'}
-  /* month columns for a tile: vals = numbers or null (not enough data) */
-  function cols(vals,fmt){var mx=Math.max.apply(null,vals.map(function(v){return v||0}))||1;
-    return vals.map(function(v,i){return '<div class="'+(v===null?'na':'')+'" title="'+M[i].label+'"><b>'+(v===null?'–':fmt(v))+'</b><i style="height:'+(v===null?18:Math.max(4,v/mx*62))+'px;background:'+(v===null?'':col(i))+'"></i><span>'+sh(i)+'</span></div>'}).join('')}
-  function legend(){return M.map(function(m,i){return '<span><i style="background:'+col(i)+'"></i>'+m.label+'</span>'}).join('')}
-  $('mcLg').innerHTML=legend(); $('mcLg2').innerHTML=legend();
-  var FNS=C.fns;
+  var C1='#A9AFFE', C2='var(--violet)';
+  function ab(i){var m=mn(i);return {'იანვარი':'იან','თებერვალი':'თებ','მარტი':'მარ','აპრილი':'აპრ','მაისი':'მაი','ივნისი':'ივნ','ივლისი':'ივლ','აგვისტო':'აგვ','სექტემბერი':'სექ','ოქტომბერი':'ოქტ','ნოემბერი':'ნოე','დეკემბერი':'დეკ'}[m]||m}
+  /* month dropdowns: „თვე“ = any month that has an earlier one; „შეადარე“ = months before it */
+  var sa=$('mcA'), sb=$('mcB');
+  function fillB(){sb.innerHTML=M.slice(0,A).map(function(m,i){return '<option value="'+i+'"'+(i===B?' selected':'')+'>'+m.label+'</option>'}).reverse().join('')}
+  sa.innerHTML=M.slice(1).map(function(m,i){return '<option value="'+(i+1)+'"'+(i+1===A?' selected':'')+'>'+m.label+'</option>'}).reverse().join('');
+  fillB();
+  sa.addEventListener('change',function(){A=+sa.value;if(B>=A)B=A-1;fillB();redraw()});
+  sb.addEventListener('change',function(){B=+sb.value;redraw()});
+  function cols(a,b,fmt){var mx=Math.max(a||0,b||0)||1;
+    return [[B,a,C1],[A,b,C2]].map(function(x){var v=x[1];return '<div class="'+(v==null?'na':'')+'"><b>'+(v==null?'–':fmt(v))+'</b><i style="height:'+(v==null?18:Math.max(4,v/mx*62))+'px;background:'+x[2]+'"></i><span>'+mn(x[0])+'</span></div>'}).join('')}
+  var FNS=C.fns, cur=null;
   function draw(sel){
-    var key=sel&&C.stats[sel]?sel:'ALL', S=st(key), A=st('ALL'), a=S[P], b=S[L], who=nm(key);
+    cur=sel;
+    var key=sel&&C.stats[sel]?sel:'ALL', S=C.stats[key], T=C.stats.ALL, a=S[B], b=S[A], who=nm(key), mA=mn(A), mB=mn(B), VS=mA+' '+gen(mB);
     $('mcScope').innerHTML='ნაჩვენებია:<b>'+who+'</b>';
+    var leg='<span><i style="background:'+C1+'"></i>'+M[B].label+'</span><span><i style="background:'+C2+'"></i>'+M[A].label+'</span>';
+    $('mcLg').innerHTML=leg; $('mcLg2').innerHTML=leg;
     /* tiles */
     var dn=chg(a.n,b.n);
     $('mcN').textContent=f(b.n);
-    $('mcNc').innerHTML=cols(S.map(function(s){return s.n}),f);
-    $('mcNd').innerHTML=VS+': '+pctTxt(dn)+'<br>'+(key==='ALL'?'ყველა გამოქვეყნებული ვაკანსია.':'ბაზრის '+pc(b.n,A[L].n)+'% ('+loc(mP)+' '+pc(a.n,A[P].n)+'%).');
+    $('mcNc').innerHTML=cols(a.n,b.n,f);
+    $('mcNd').innerHTML=VS+': <span class="'+cls(dn)+'">'+(dn===0?'უცვლელი':(dn>0?'+':'−')+Math.abs(dn)+'%')+'</span>'+(key==='ALL'?'':'<br>ბაზრის '+pc(b.n,T[A].n)+'% ('+loc(mB)+' '+pc(a.n,T[B].n)+'%).');
     $('mcS').textContent=b.sal_avg?f(b.sal_avg)+' ₾':'–';
-    $('mcSc').innerHTML=cols(S.map(function(s){return s.sal_avg}),function(v){return f(v)});
-    $('mcSd').innerHTML=(a.sal_avg&&b.sal_avg?VS+': '+pctTxt(chg(a.sal_avg,b.sal_avg))+'<br>':'')+(b.sal_avg?'ითვლება '+f(b.sal_n)+' ვაკანსიით, სადაც ხელფასი წერია.':'ხელფასს 15-ზე ნაკლები ვაკანსია წერს, ამიტომ ციფრი არ ჩანს.');
-    var tp=pc(b.sal_n,b.n), ta=pc(a.sal_n,a.n);
-    $('mcP').textContent=tp+'%';
-    $('mcPc').innerHTML=cols(S.map(function(s){return pc(s.sal_n,s.n)}),function(v){return v+'%'});
-    $('mcPd').innerHTML=VS+': '+ppTxt(tp-ta)+'<br>ყოველი 100 ვაკანსიიდან '+tp+'-ში ხელფასი წერია.';
+    $('mcSc').innerHTML=cols(a.sal_avg,b.sal_avg,f);
+    var dS=a.sal_avg&&b.sal_avg?b.sal_avg-a.sal_avg:null;
+    $('mcSd').innerHTML=(dS===null?'ერთ-ერთ თვეში ხელფასს 15-ზე ნაკლები ვაკანსია წერს, ამიტომ ციფრი არ ჩანს.':VS+': <span class="'+cls(dS)+'">'+(dS===0?'უცვლელი':f(Math.abs(dS))+' ₾-ით '+(dS>0?'მეტი':'ნაკლები'))+'</span>')+(b.sal_avg?'<br>ითვლება '+f(b.sal_n)+' ვაკანსიით, სადაც ხელფასი წერია.':'');
     var ep=pc(b.entry,b.lvl_n), ea=pc(a.entry,a.lvl_n);
     $('mcE').textContent=ep+'%';
-    $('mcEc').innerHTML=cols(S.map(function(s){return pc(s.entry,s.lvl_n)}),function(v){return v+'%'});
-    $('mcEd').innerHTML=VS+': '+ppTxt(ep-ea)+'<br>ითვლება ვაკანსიებით, სადაც დონე წერია.';
-    /* directions: the 12 largest in the newest month, plus the chosen one */
-    var list=FNS.slice(0,12); if(key!=='ALL'&&list.indexOf(key)<0)list.push(key);
-    var mx=1; list.forEach(function(x){st(x).forEach(function(s){mx=Math.max(mx,s.n)})});
-    $('mcFn').innerHTML=list.map(function(x){var s=st(x);
-      return '<div class="row'+(x===key?' on':'')+'"><span class="nm">'+nm(x)+'</span><div class="tr">'+s.map(function(m,i){return '<span><i style="width:'+(100*m.n/mx).toFixed(1)+'%;background:'+col(i)+'"></i></span>'}).join('')+'</div><span class="v">'+s.map(function(m){return f(m.n)}).join(' → ')+'<em>'+pctTxt(chg(s[P].n,s[L].n))+'</em></span></div>'}).join('');
-    var o=st(C.other); $('mcFnNote').textContent='მიმართულება ვერ დადგინდა: '+M.map(function(m,i){return loc(MN[i])+' '+pc(o[i].n,A[i].n)+'%'}).join(', ')+' ვაკანსიაში. ისინი ზოლებში არ შედის.';
-    /* average salary by direction: only directions with 15+ salaried vacancies in both of the last two months */
-    var sl=FNS.filter(function(x){var s=st(x);return s[P].sal_avg&&s[L].sal_avg}).sort(function(x,y){return st(y)[L].sal_avg-st(x)[L].sal_avg});
-    var smx=1; sl.forEach(function(x){st(x).forEach(function(s){smx=Math.max(smx,s.sal_avg||0)})});
-    $('mcSal').innerHTML=sl.map(function(x){var s=st(x);
-      return '<div class="row'+(x===key?' on':'')+'"><span class="nm">'+nm(x)+'</span><div class="tr">'+s.map(function(m,i){return '<span><i style="width:'+(100*(m.sal_avg||0)/smx).toFixed(1)+'%;background:'+col(i)+'"></i></span>'}).join('')+'</div><span class="v">'+f(s[L].sal_avg)+' ₾<em>'+pctTxt(chg(s[P].sal_avg,s[L].sal_avg))+'</em></span></div>'}).join('');
-    $('mcSalNote').textContent='ნაჩვენებია მიმართულებები, სადაც ორივე თვეში 15 ან მეტ ვაკანსიაში წერია ხელფასი.'+(key!=='ALL'&&sl.indexOf(key)<0?' '+who+': ხელფასიანი ვაკანსია ჯერ საკმარისი არ არის.':'');
+    $('mcEc').innerHTML=cols(ea,ep,function(v){return v+'%'});
+    $('mcEd').innerHTML=mB+' → '+mA+': <b>'+ea+'% → '+ep+'%</b><br>ითვლება ვაკანსიებით, სადაც დონე წერია.';
+    /* directions: the 12 largest in the chosen month, plus the chosen direction */
+    var list=FNS.slice().sort(function(x,y){return C.stats[y][A].n-C.stats[x][A].n}).slice(0,12); if(key!=='ALL'&&list.indexOf(key)<0)list.push(key);
+    var mx=1; list.forEach(function(x){mx=Math.max(mx,C.stats[x][A].n,C.stats[x][B].n)});
+    $('mcFn').innerHTML=list.map(function(x){var s=C.stats[x],d=chg(s[B].n,s[A].n);
+      return '<div class="row'+(x===key?' on':'')+'"><span class="nm">'+nm(x)+'</span><div class="tr"><span><i style="width:'+(100*s[B].n/mx).toFixed(1)+'%;background:'+C1+'"></i></span><span><i style="width:'+(100*s[A].n/mx).toFixed(1)+'%;background:'+C2+'"></i></span></div><span class="v">'+f(s[B].n)+' → '+f(s[A].n)+(d===null?'':'<em class="'+cls(d)+'">'+(d===0?'უცვლელი':(d>0?'+':'−')+Math.abs(d)+'%')+'</em>')+'</span></div>'}).join('');
+    var o=C.stats[C.other]; $('mcFnNote').textContent='მიმართულება ვერ დადგინდა: '+loc(mB)+' ვაკანსიების '+pc(o[B].n,T[B].n)+'%-ში, '+loc(mA)+' '+pc(o[A].n,T[A].n)+'%-ში. ისინი ზოლებში არ შედის.';
+    /* average salary: two dots per direction, 15+ salaried vacancies in both months */
+    var sl=FNS.filter(function(x){var s=C.stats[x];return s[B].sal_avg&&s[A].sal_avg}).sort(function(x,y){return C.stats[y][A].sal_avg-C.stats[x][A].sal_avg});
+    var lo=1e9,hi=0; sl.forEach(function(x){var s=C.stats[x];lo=Math.min(lo,s[B].sal_avg,s[A].sal_avg);hi=Math.max(hi,s[B].sal_avg,s[A].sal_avg)});
+    lo=Math.floor(lo*0.9/100)*100; hi=Math.ceil(hi*1.03/100)*100;
+    function X(v){return ((v-lo)/(hi-lo)*100).toFixed(1)}
+    $('mcSal').innerHTML=sl.map(function(x){var s=C.stats[x],p=s[B].sal_avg,q=s[A].sal_avg;
+      return '<div class="row'+(x===key?' on':'')+'"><span class="nm">'+nm(x)+'</span><div class="tr" role="img" aria-label="'+nm(x)+': '+f(p)+' ₾ → '+f(q)+' ₾"><s style="left:'+X(Math.min(p,q))+'%;width:'+(X(Math.max(p,q))-X(Math.min(p,q))).toFixed(1)+'%"></s><i style="left:'+X(p)+'%;background:'+C1+'"></i><i style="left:'+X(q)+'%;background:'+C2+'"></i></div><span class="v">'+f(p)+' → '+f(q)+' <small>₾</small></span></div>'}).join('');
+    $('mcSalNote').textContent='ნაჩვენებია მიმართულებები, სადაც ორივე თვეში 15 ან მეტ ვაკანსიაში წერია ხელფასი. სკალა იწყება '+f(lo)+' ₾-დან.'+(key!=='ALL'&&sl.indexOf(key)<0?' '+who+': ხელფასიანი ვაკანსია ჯერ საკმარისი არ არის.':'');
     /* benefits: one card per benefit */
     $('mcBenHead').textContent='ბენეფიტები'+(key==='ALL'?'':': '+who);
-    var bs=C.benefits.map(function(k){return [k,S.map(function(s){return pc(s.ben[k]||0,s.n)})]}).sort(function(x,y){return y[1][L]-x[1][L]});
-    var bm=Math.max.apply(null,bs.map(function(x){return Math.max.apply(null,x[1])}))||1;
-    $('mcBen').innerHTML=bs.map(function(x,j){var v=x[1];
-      return '<div class="c'+(j<3?' hi':'')+'"><span class="bn">'+x[0]+'</span><span class="bp">'+v[L]+'%</span><div class="bl">'+v.map(function(p,i){return '<div><span>'+(AB[MN[i]]||MN[i])+'</span><s><i style="width:'+(100*p/bm).toFixed(1)+'%;background:'+col(i)+'"></i></s><em>'+p+'%</em></div>'}).join('')+'</div><span class="bd">'+ppTxt(v[L]-v[P])+'</span></div>'}).join('');
-    $('mean10').innerHTML=analysis(key,S,A,bs);
+    var bs=C.benefits.map(function(k){return [k,pc(a.ben[k]||0,a.n),pc(b.ben[k]||0,b.n)]}).sort(function(x,y){return y[2]-x[2]});
+    var bm=Math.max.apply(null,bs.map(function(x){return Math.max(x[1],x[2])}))||1;
+    $('mcBen').innerHTML=bs.map(function(x,j){
+      return '<div class="c'+(j<3?' hi':'')+'"><span class="bn">'+x[0]+'</span><span class="bp">'+x[2]+'%</span><div class="bl"><div><span>'+ab(B)+'</span><s><i style="width:'+(100*x[1]/bm).toFixed(1)+'%;background:'+C1+'"></i></s><em>'+x[1]+'%</em></div><div><span>'+ab(A)+'</span><s><i style="width:'+(100*x[2]/bm).toFixed(1)+'%;background:'+C2+'"></i></s><em>'+x[2]+'%</em></div></div></div>'}).join('');
+    $('mean10').innerHTML='<span class="mh">ანალიზი: '+VS+(key==='ALL'?'':' · '+who)+'</span><ol class="mcl">'+analysis(key,S,T,bs,mA,mB).map(function(x){return '<li><b>'+x[0]+'</b>'+x[1]+'</li>'}).join('')+'</ol>';
   }
-  /* analysis: findings computed from the numbers only, no guessing at causes */
-  function analysis(key,S,A,bs){
-    var a=S[P], b=S[L], all=key==='ALL', who=nm(key), t=[], d=chg(a.n,b.n);
-    var where=all?'ბაზარზე':'<b>'+who+'</b> მიმართულებაში';
-    t.push(loc(mL)+' '+where+' <b>'+f(b.n)+'</b> ვაკანსია გამოქვეყნდა. '+(d===0?'ეს იმდენივეა, რამდენიც '+loc(mP)+'.':'ეს '+onm(mP)+' <b>'+Math.abs(d)+'%-ით '+(d<0?'ნაკლებია':'მეტია')+'</b> ('+f(a.n)+').'));
+  /* analysis: each finding = a short headline + one sentence, from the numbers only */
+  function analysis(key,S,T,bs,mA,mB){
+    var a=S[B], b=S[A], all=key==='ALL', t=[], d=chg(a.n,b.n), dT=chg(T[B].n,T[A].n);
+    function fromTo(x,y,u){return f(x)+(u||'')+'-დან '+f(y)+(u||'')+'-მდე'}
+    /* 1. how many */
+    t.push([d===0?'ვაკანსიების რაოდენობა არ შეცვლილა.':'ვაკანსიები '+Math.abs(d)+'%-ით '+(d<0?'შემცირდა.':'გაიზარდა.'), loc(mA)+' '+f(b.n)+' ვაკანსია გამოქვეყნდა, '+loc(mB)+' '+f(a.n)+'.']);
+    /* 2. directions */
     if(all){
-      var big=FNS.filter(function(x){return st(x)[P].n>=100}).map(function(x){var s=st(x);return [x,s[P].n/A[P].n*100,s[L].n/A[L].n*100,chg(s[P].n,s[L].n)]});
-      var up=big.slice().sort(function(x,y){return (y[2]-y[1])-(x[2]-x[1])}).filter(function(x){return x[2]-x[1]>=0.3}).slice(0,3);
-      var dw=big.slice().sort(function(x,y){return (x[2]-x[1])-(y[2]-y[1])}).filter(function(x){return x[1]-x[2]>=0.3}).slice(0,3);
-      var r1=function(v){return Math.round(v*10)/10};
-      if(up.length)t.push('ბაზრის წილი გაიზარდა: '+up.map(function(x){return '<b>'+nm(x[0])+'</b> ('+r1(x[1])+'% → '+r1(x[2])+'%)'}).join(', ')+'. '+(chg(A[P].n,A[L].n)<0?'აქ ვაკანსიები ბაზარზე ნაკლებად შემცირდა.':'აქ ვაკანსიები ბაზარზე სწრაფად გაიზარდა.'));
-      if(dw.length)t.push('ბაზრის წილი ყველაზე მეტად შემცირდა: '+dw.map(function(x){return '<b>'+nm(x[0])+'</b> ('+r1(x[1])+'% → '+r1(x[2])+'%, ვაკანსიები '+x[3]+'%)'}).join(', ')+'.');
+      var big=FNS.filter(function(x){return C.stats[x][B].n>=100}).map(function(x){var s=C.stats[x];return {k:x,p:s[B].n,q:s[A].n,d:chg(s[B].n,s[A].n),sp:pc(s[B].n,T[B].n),sq:pc(s[A].n,T[A].n)}});
+      big.sort(function(x,y){return x.d-y.d});
+      var w=big[0], bst=big[big.length-1];
+      if(w&&bst&&w!==bst){
+        var head=w.d<0?'ყველაზე მეტად შემცირდა '+nm(w.k)+': '+fromTo(w.p,w.q)+'.':'ყველაზე ნაკლებად გაიზარდა '+nm(w.k)+': '+fromTo(w.p,w.q)+'.';
+        var body=(bst.d<0?'ყველაზე ნაკლებად შემცირდა ':'ყველაზე მეტად გაიზარდა ')+nm(bst.k)+' ('+fromTo(bst.p,bst.q)+')'+(bst.sq>bst.sp?', ამიტომ მისი წილი ბაზარზე '+bst.sp+'%-დან '+bst.sq+'%-მდე გაიზარდა.':'.');
+        t.push([head,body]);
+      }
     }else{
-      var sa=pc(a.n,A[P].n), sb=pc(b.n,A[L].n), dA=chg(A[P].n,A[L].n);
-      t.push('მიმართულების წილი ბაზარზე: <b>'+sa+'% → '+sb+'%</b>. მთელ ბაზარზე ვაკანსიები '+(dA<0?Math.abs(dA)+'%-ით შემცირდა':dA+'%-ით გაიზარდა')+', ამიტომ ეს მიმართულება ბაზარზე '+(d>dA?'უკეთ':d<dA?'უარესად':'ისევე')+' გამოიყურება'+(d===dA?', როგორც ბაზარი.':', ვიდრე ბაზარი საშუალოდ.'));
+      var sp=pc(a.n,T[B].n), sq=pc(b.n,T[A].n);
+      t.push([sp===sq?'ბაზარზე მიმართულების წილი არ შეცვლილა: '+sq+'%.':'ბაზარზე მიმართულების წილი '+sp+'%-დან '+sq+'%-მდე '+(sq>sp?'გაიზარდა.':'შემცირდა.'),
+        'მთელ ბაზარზე ვაკანსიები '+(dT===0?'არ შეცვლილა':Math.abs(dT)+'%-ით '+(dT<0?'შემცირდა':'გაიზარდა'))+', ამ მიმართულებაში კი '+(d===0?'არ შეცვლილა.':Math.abs(d)+'%-ით '+(d<0?'შემცირდა.':'გაიზარდა.'))]);
     }
-    if(a.sal_avg&&b.sal_avg){var ds=chg(a.sal_avg,b.sal_avg);
-      t.push('საშუალო ხელფასი '+(ds===0?'არ შეცვლილა: <b>'+f(b.sal_avg)+' ₾</b>.':(b.sal_avg>a.sal_avg?'გაიზარდა':'შემცირდა')+' <b>'+f(a.sal_avg)+' ₾-დან '+f(b.sal_avg)+' ₾-მდე</b> ('+(ds>0?'+':'')+ds+'%).')+(all?'':' მთელ ბაზარზე ის '+f(A[L].sal_avg)+' ₾-ია.'));
-    }else t.push('საშუალო ხელფასის შედარება ვერ ხერხდება: ერთ-ერთ თვეში ხელფასს 15-ზე ნაკლები ვაკანსია წერს.');
-    if(all){
-      var ss=FNS.filter(function(x){var s=st(x);return s[P].sal_avg&&s[L].sal_avg}).map(function(x){var s=st(x);return [x,s[P].sal_avg,s[L].sal_avg,chg(s[P].sal_avg,s[L].sal_avg)]});
-      var su=ss.filter(function(x){return x[3]>=3}).sort(function(x,y){return y[3]-x[3]}).slice(0,3), sd=ss.filter(function(x){return x[3]<=-3}).sort(function(x,y){return x[3]-y[3]}).slice(0,3);
-      if(su.length||sd.length)t.push((su.length?'ხელფასი ყველაზე მეტად გაიზარდა: '+su.map(function(x){return '<b>'+nm(x[0])+'</b> (+'+x[3]+'%, '+f(x[2])+' ₾)'}).join(', ')+'. ':'')+(sd.length?'შემცირდა: '+sd.map(function(x){return '<b>'+nm(x[0])+'</b> ('+x[3]+'%, '+f(x[2])+' ₾)'}).join(', ')+'.':''));
-    }
-    var tp=pc(b.sal_n,b.n), ta=pc(a.sal_n,a.n);
-    t.push('ხელფასს განცხადებაში '+(tp===ta?'ისევ':'')+' <b>'+tp+'%</b> წერს'+(tp===ta?'.':' ('+loc(mP)+' '+ta+'% იყო).'));
+    /* 3. salary */
+    if(a.sal_avg&&b.sal_avg){
+      var up=b.sal_avg>a.sal_avg, sh=b.sal_avg===a.sal_avg?'საშუალო ხელფასი არ შეცვლილა: '+f(b.sal_avg)+' ₾.':'საშუალო ხელფასი '+fromTo(a.sal_avg,b.sal_avg,' ₾')+' '+(up?'გაიზარდა.':'შემცირდა.');
+      if(all){
+        var mv=FNS.filter(function(x){var s=C.stats[x];return s[B].sal_avg&&s[A].sal_avg}).map(function(x){var s=C.stats[x];return [x,s[B].sal_avg,s[A].sal_avg,s[A].sal_avg-s[B].sal_avg]});
+        var top=mv.filter(function(x){return up?x[3]>0:x[3]<0}).sort(function(x,y){return up?y[3]-x[3]:x[3]-y[3]}).slice(0,2);
+        t.push([sh, top.length?'ყველაზე მეტად '+(up?'გაიზარდა':'შემცირდა')+': '+top.map(function(x){return nm(x[0])+' ('+f(x[1])+' → '+f(x[2])+' ₾)'}).join(', ')+'.':'მიმართულებებში ცვლილება მცირეა.']);
+      }else t.push([sh,'მთელ ბაზარზე საშუალო ხელფასი '+(T[A].sal_avg?f(T[A].sal_avg)+' ₾-ია.':'ამ თვეში არ ჩანს.')]);
+    }else t.push(['საშუალო ხელფასის შედარება ვერ ხერხდება.','ერთ-ერთ თვეში ხელფასს 15-ზე ნაკლები ვაკანსია წერს.']);
+    /* 4. beginners */
     var ep=pc(b.entry,b.lvl_n), ea=pc(a.entry,a.lvl_n);
-    t.push('სტაჟიორს ან დამწყებს ეძებს ვაკანსიების <b>'+ep+'%</b>'+(ep===ea?', ისევე როგორც '+loc(mP)+'.':' ('+loc(mP)+' '+ea+'%).')+' დანარჩენი ითხოვს გამოცდილს, საშუალო დონეს ან ხელმძღვანელს.');
-    if(b.n>=50){var bc=bs.map(function(x){return [x[0],x[1][P],x[1][L]]}).filter(function(x){return Math.abs(x[2]-x[1])>=2}).sort(function(x,y){return Math.abs(y[2]-y[1])-Math.abs(x[2]-x[1])}).slice(0,3);
-      if(bc.length)t.push('ბენეფიტებიდან ყველაზე მეტად შეიცვალა: '+bc.map(function(x){return '<b>'+x[0]+'</b> ('+x[1]+'% → '+x[2]+'%)'}).join(', ')+'.');}
-    var o=st(C.other), u1=pc(o[P].n,A[P].n), u2=pc(o[L].n,A[L].n);
-    var warn=[];
-    if(u2-u1>=5)warn.push(loc(mL)+' მიმართულება ვერ დადგინდა ვაკანსიების '+u2+'%-ში ('+loc(mP)+' '+u1+'%), ამიტომ მიმართულებების ციფრები შეიძლება ცოტა დაბალი იყოს');
-    if(!all&&b.n<100)warn.push('ციფრები '+f(b.n)+' ვაკანსიას ეყრდნობა, ამიტომ ცვლილებები სიფრთხილით შეაფასეთ');
-    if(warn.length)t.push('<b>გაითვალისწინეთ:</b> '+warn.join('. ')+'.');
-    /* what to do: practical, follows from the numbers above */
-    var todo=[];
-    if(tp<50)todo.push('ხელფასს ვაკანსიების მხოლოდ '+tp+'% წერს. თუ დიაპაზონს მიუთითებთ, თქვენი განცხადება სიაში გამოირჩევა.');
-    var ins0=bs.filter(function(x){return x[0]==='ჯანმრთელობის დაზღვევა'})[0];
-    if(ins0&&ins0[1][L]<ins0[1][P])todo.push('ბენეფიტებს განცხადებები უფრო იშვიათად ასახელებს. თუ ჯანმრთელობის დაზღვევას ან ბონუსს სთავაზობთ, ტექსტში აუცილებლად დაწერეთ.');
-    if(a.sal_avg&&b.sal_avg&&b.sal_avg>a.sal_avg)todo.push('საშუალო შეთავაზება '+f(b.sal_avg)+' ₾-მდე გაიზარდა. შეადარეთ თქვენი ხელფასი ამ ციფრს, სანამ ვაკანსიას გამოაქვეყნებთ.');
-    return '<span class="mh">ანალიზი: '+VS+(all?'':' · '+who)+'</span><ol class="mcl">'+t.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'+(todo.length?'<span class="mcsub">რას ნიშნავს თქვენთვის</span>'+todo.map(function(x){return '<div class="vd">'+x+'</div>'}).join(''):'');
+    t.push(['სტაჟიორს ან დამწყებს ვაკანსიების '+ep+'% ეძებს.', ep===ea?loc(mB)+'ც იგივე იყო.':loc(mB)+' '+ea+'% იყო.']);
+    /* 5. benefits */
+    if(b.n>=50){
+      var ch=bs.map(function(x){return [x[0],x[1],x[2],x[2]-x[1]]}), net=ch.reduce(function(s,x){return s+x[3]},0);
+      var mvB=ch.slice().sort(function(x,y){return Math.abs(y[3])-Math.abs(x[3])}).filter(function(x){return Math.abs(x[3])>=3}).slice(0,2);
+      if(mvB.length)t.push(['ბენეფიტებს განცხადებები უფრო '+(net<0?'იშვიათად':'ხშირად')+' ასახელებს.', mvB.map(function(x){return x[0]+' '+x[1]+'%-დან '+x[2]+'%-მდე '+(x[3]<0?'შემცირდა':'გაიზარდა')}).join(', ')+'.']);
+      else t.push(['ბენეფიტების სიხშირე თითქმის არ შეცვლილა.','ყველაზე ხშირად ასახელებენ: '+bs[0][0]+' ('+bs[0][2]+'%).']);
+    }
+    /* 6. caution */
+    var o=C.stats[C.other], u1=pc(o[B].n,T[B].n), u2=pc(o[A].n,T[A].n);
+    if(u2-u1>=5)t.push(['გაითვალისწინეთ:',loc(mA)+' ვაკანსიების '+u2+'%-ის მიმართულება ვერ დადგინდა ('+loc(mB)+' '+u1+'%). ამიტომ მიმართულებების ციფრები შეიძლება ცოტა დაბალი იყოს.']);
+    else if(!all&&b.n<100)t.push(['გაითვალისწინეთ:','ციფრები '+f(b.n)+' ვაკანსიას ეყრდნობა, ამიტომ ცვლილებები სიფრთხილით შეაფასეთ.']);
+    return t;
   }
-  $('mcHow').textContent='ყველა თვე ერთნაირი წესით არის დათვლილი, „Vacancy Database“-ის ერთი და იმავე ბაზით ('+C.base+'): ვაკანსია ეკუთვნის თვეს, რომელიც „Month“ სვეტში წერია. საშუალო ხელფასი ითვლება 300–20,000 ₾ ფარგლებში, დამრგვალებულია 10 ლარამდე და ნაჩვენებია მხოლოდ მაშინ, როცა ხელფასი 15 ან მეტ ვაკანსიაში წერია; დიაპაზონის შემთხვევაში აღებულია შუა მნიშვნელობა. ამ ნაწილში მიმართულებები პროფესიის სახელითაა: '+Object.keys(C.show).map(function(k){return '„'+k+'“ = '+C.show[k]}).join(', ')+'. '+loc(mL)+' გაყიდვების პოზიციების კლასიფიკაცია დაზუსტდა, მიმართულება „გაყიდვები“ კი უცვლელია.';
+  function redraw(){draw(cur)}
+  $('mcHow').textContent='ყველა თვე ერთნაირი წესით არის დათვლილი, „Vacancy Database“-ის ერთი და იმავე ბაზით ('+C.base+'): ვაკანსია ეკუთვნის თვეს, რომელიც „Month“ სვეტში წერია. საშუალო ხელფასი ითვლება 300–20,000 ₾ ფარგლებში, დამრგვალებულია 10 ლარამდე და ნაჩვენებია მხოლოდ მაშინ, როცა ხელფასი 15 ან მეტ ვაკანსიაში წერია; დიაპაზონის შემთხვევაში აღებულია შუა მნიშვნელობა. ამ ნაწილში მიმართულებები პროფესიის სახელითაა: '+Object.keys(C.show).map(function(k){return '„'+k+'“ = '+C.show[k]}).join(', ')+'. 2026 წლის ნოემბრიდან გაყიდვების პოზიციების კლასიფიკაცია დაზუსტდა, მიმართულება „გაყიდვები“ კი უცვლელია.';
   var fs=$('fnSel'), last;
   function sync(){var i=fs?+fs.value:-1, name=(i>=0&&fs.options[fs.selectedIndex])?fs.options[fs.selectedIndex].text:null; if(name===last)return; last=name; draw(name)}
   if(fs)fs.addEventListener('change',function(){setTimeout(sync,0)});
-  document.addEventListener('click',function(){setTimeout(sync,30)});
+  document.addEventListener('click',function(e){if(e.target===sa||e.target===sb)return;setTimeout(sync,30)});
   sync();
 })();
 </script>
