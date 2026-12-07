@@ -300,14 +300,17 @@ section.s{padding-block:26px 6px;scroll-margin-top:150px}
 .mcb .row.on .nm{color:var(--violet)}
 .mcb .v{font-family:var(--n);font-size:11px;text-align:right;color:var(--navy);line-height:1.35}
 .mcb .v em{display:block;font-style:normal;font-family:var(--f);font-size:11.5px}
-/* average salary: one card per direction */
-.mcsc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.mcsc .c{background:var(--bg);border-radius:14px;padding:10px 11px;display:flex;flex-direction:column;gap:5px;min-width:0}
-.mcsc .c.on{background:var(--vt);box-shadow:inset 0 0 0 2px var(--violet)}
-.mcsc .bn{font-size:12px;font-weight:700;color:var(--navy);line-height:1.2;min-height:2.4em}
-.mcsc .bp{font-family:var(--n);font-weight:800;font-size:20px;color:var(--navy);line-height:1;white-space:nowrap}
-.mcsc .bp em{font-style:normal;font-size:15px;margin-left:4px}
-.mcsc .bo{font-size:11.5px;color:var(--muted)}
+/* average salary: one bar per direction (chosen month), earlier month as text */
+.mcsc{display:grid;gap:10px}
+.mcsc .row{display:grid;grid-template-columns:minmax(0,150px) 1fr 118px;gap:10px;align-items:center;font-size:13px}
+.mcsc .row.on{background:var(--vt);border-radius:10px;margin:-4px -6px;padding:4px 6px}
+.mcsc .nm{font-weight:700;color:var(--navy);line-height:1.2}
+.mcsc .row.on .nm{color:var(--violet)}
+.mcsc .tr{display:block;height:12px;border-radius:99px;background:#EEF1F6;overflow:hidden}
+.mcsc .tr i{display:block;height:100%;border-radius:99px;background:var(--violet);transition:width .4s}
+.mcsc .v{text-align:right;line-height:1.3}
+.mcsc .v b{display:block;font-family:var(--n);font-size:12.5px;color:var(--navy)}
+.mcsc .v span{font-size:11px;color:var(--muted);white-space:nowrap}
 .mcrg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;padding-top:4px}
 .mcrg .c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0}
 .mcrg .r{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-content:center}
@@ -319,9 +322,9 @@ section.s{padding-block:26px 6px;scroll-margin-top:150px}
 .mcl li{counter-increment:m;position:relative;padding-left:30px;font-size:13.5px;color:var(--ink);line-height:1.45}
 .mcl li::before{content:counter(m);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:6px;background:var(--white);color:var(--violet);font-family:var(--n);font-size:10.5px;font-weight:800;display:grid;place-content:center}
 .mcl li b{display:block;color:var(--navy);font-size:14px;margin-bottom:2px}
-@media (max-width:1000px){.mcsc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 @media (max-width:760px){.mct3{grid-template-columns:minmax(0,1fr)}.mcscope{margin-left:0;flex-basis:100%}}
-@media (max-width:620px){.mcb .row{grid-template-columns:minmax(0,104px) 1fr 96px}.mcsc{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-big{font-size:32px}.mcl{grid-template-columns:minmax(0,1fr)}.mcrg{grid-template-columns:repeat(2,minmax(0,1fr))}.mcrg .r{width:72px;height:72px}.mcrg .r b{font-size:16px}.mcbar label{flex:1}.mcbar select{min-width:0;width:100%}}
+@media (max-width:620px){.mcb .row{grid-template-columns:minmax(0,104px) 1fr 96px}.mcsc .row{grid-template-columns:minmax(0,96px) 1fr auto;gap:8px}.mcsc .v span{font-size:10.5px}.mc-big{font-size:32px}.mcl{grid-template-columns:minmax(0,1fr)}.mcrg{grid-template-columns:repeat(2,minmax(0,1fr))}.mcrg .r{width:72px;height:72px}.mcrg .r b{font-size:16px}.mcbar label{flex:1}.mcbar select{min-width:0;width:100%}}
 </style>
 </head>
 <body>
@@ -907,10 +910,11 @@ var CMP={"months":[{"ym":"2026-10","label":"ოქტომბერი 2026"},{
     $('mcFn').innerHTML=list.map(function(x){var s=C.stats[x],d=chg(s[B].n,s[A].n);
       return '<div class="row'+(x===key?' on':'')+'"><span class="nm">'+nm(x)+'</span><div class="tr"><span><i style="width:'+(100*s[B].n/mx).toFixed(1)+'%;background:'+C1+'"></i></span><span><i style="width:'+(100*s[A].n/mx).toFixed(1)+'%;background:'+C2+'"></i></span></div><span class="v">'+f(s[B].n)+' → '+f(s[A].n)+(d===null?'':'<em class="'+cls(d)+'">'+(d===0?'უცვლელი':(d>0?'+':'−')+Math.abs(d)+'%')+'</em>')+'</span></div>'}).join('');
     var o=C.stats[C.other]; $('mcFnNote').textContent='მიმართულება ვერ დადგინდა: '+loc(mB)+' ვაკანსიების '+pc(o[B].n,T[B].n)+'%-ში, '+loc(mA)+' '+pc(o[A].n,T[A].n)+'%-ში. ისინი ზოლებში არ შედის.';
-    /* average salary: one card per direction (15+ salaried vacancies in both months) */
+    /* average salary: one bar per direction for the chosen month (15+ salaried vacancies in both months) */
     var sl=FNS.filter(function(x){var s=C.stats[x];return s[B].sal_avg&&s[A].sal_avg}).sort(function(x,y){return C.stats[y][A].sal_avg-C.stats[x][A].sal_avg});
-    $('mcSal').innerHTML=sl.map(function(x){var s=C.stats[x],p=s[B].sal_avg,q=s[A].sal_avg,d=q-p;
-      return '<div class="c'+(x===key?' on':'')+'"><span class="bn">'+nm(x)+'</span><span class="bp">'+f(q)+' ₾<em class="'+cls(d)+'">'+(d>0?'↑':d<0?'↓':'=')+'</em></span><span class="bo">'+loc(mB)+' '+f(p)+' ₾</span></div>'}).join('');
+    var smx=1; sl.forEach(function(x){smx=Math.max(smx,C.stats[x][A].sal_avg)});
+    $('mcSal').innerHTML=sl.map(function(x){var s=C.stats[x],p=s[B].sal_avg,q=s[A].sal_avg;
+      return '<div class="row'+(x===key?' on':'')+'"><span class="nm">'+nm(x)+'</span><span class="tr"><i style="width:'+(100*q/smx).toFixed(1)+'%"></i></span><span class="v"><b>'+f(q)+' ₾</b><span>'+loc(mB)+' '+f(p)+' ₾</span></span></div>'}).join('');
     /* benefits: one card per benefit */
     $('mcBenHead').textContent='ბენეფიტები'+(key==='ALL'?'':': '+who);
     var bs=C.benefits.map(function(k){return [k,pc(a.ben[k]||0,a.n),pc(b.ben[k]||0,b.n)]}).sort(function(x,y){return y[2]-x[2]});
